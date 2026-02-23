@@ -1,0 +1,113 @@
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useAdminAuth } from '../../contexts/AdminAuthContext';
+import { Store, Package, FolderTree, Mail, LogOut, Home, LayoutDashboard, ShoppingCart, MapPin, Tag, Award, Gift } from 'lucide-react';
+import { useEffect } from 'react';
+
+export default function AdminLayout({ children }: { children: React.ReactNode }) {
+  const { user, loading, signOut } = useAdminAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    if (!loading && !user) {
+      navigate('/admin/login', { replace: true });
+    }
+  }, [user, loading, navigate]);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+        <div className="text-center">
+          <img src="/image.png" alt="El Mercado Latino Logo" className="h-16 w-16 mx-auto mb-4 animate-pulse object-contain" />
+          <p className="text-gray-600">Loading...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return null;
+  }
+
+  const handleSignOut = async () => {
+    await signOut();
+    navigate('/admin/login');
+  };
+
+  const navItems = [
+    { path: '/admin', icon: LayoutDashboard, label: 'Dashboard' },
+    { path: '/admin/orders', icon: ShoppingCart, label: 'Orders' },
+    { path: '/admin/products', icon: Package, label: 'Products' },
+    { path: '/admin/categories', icon: FolderTree, label: 'Categories' },
+    { path: '/admin/delivery-zones', icon: MapPin, label: 'Delivery Zones' },
+    { path: '/admin/coupons', icon: Tag, label: 'Coupons' },
+    { path: '/admin/loyalty', icon: Award, label: 'Loyalty' },
+    { path: '/admin/rewards', icon: Gift, label: 'Rewards' },
+    { path: '/admin/subscribers', icon: Mail, label: 'Subscribers' },
+  ];
+
+  return (
+    <div className="min-h-screen bg-gray-100">
+      <nav className="bg-white shadow-md">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between h-16">
+            <div className="flex items-center gap-8">
+              <Link to="/admin" className="flex items-center gap-2">
+                <img src="/image.png" alt="El Mercado Latino Logo" className="h-10 w-10 object-contain" />
+                <div>
+                  <span className="font-bold text-gray-900">El Mercado Latino</span>
+                  <p className="text-xs text-gray-500">Admin Panel</p>
+                </div>
+              </Link>
+
+              <div className="hidden md:flex items-center space-x-1">
+                {navItems.map((item) => {
+                  const Icon = item.icon;
+                  const isActive = location.pathname === item.path;
+                  return (
+                    <Link
+                      key={item.path}
+                      to={item.path}
+                      className={`flex items-center gap-2 px-4 py-2 rounded-lg transition ${
+                        isActive
+                          ? 'bg-red-50 text-red-600 font-medium'
+                          : 'text-gray-700 hover:bg-gray-100'
+                      }`}
+                    >
+                      <Icon className="h-5 w-5" />
+                      {item.label}
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="flex items-center gap-4">
+              <Link
+                to="/"
+                className="flex items-center gap-2 text-gray-700 hover:text-red-600 transition"
+              >
+                <Home className="h-5 w-5" />
+                <span className="hidden sm:inline">View Store</span>
+              </Link>
+              <div className="text-sm text-gray-600 hidden sm:block">
+                {user.email}
+              </div>
+              <button
+                onClick={handleSignOut}
+                className="flex items-center gap-2 px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-lg transition"
+              >
+                <LogOut className="h-5 w-5" />
+                <span className="hidden sm:inline">Sign Out</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {children}
+      </main>
+    </div>
+  );
+}
