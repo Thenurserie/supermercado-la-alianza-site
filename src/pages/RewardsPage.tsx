@@ -132,7 +132,7 @@ export default function RewardsPage() {
               <h2 className="text-2xl font-bold mb-2">{t('rewards.readyToJoin')}</h2>
               <p className="text-gray-600 mb-6">{t('rewards.joinDesc')}</p>
               <Link
-                to="/login"
+                to="/signup"
                 className="inline-block bg-red-600 hover:bg-red-700 text-white px-8 py-3 rounded-lg font-semibold transition"
               >
                 {t('rewards.signUpNow')}

@@ -65,6 +65,7 @@ function App() {
                 <Route path="/shipping" element={<ShippingPage />} />
                 <Route path="/returns" element={<ReturnsPage />} />
                 <Route path="/login" element={<LoginPage />} />
+                <Route path="/signup" element={<LoginPage />} />
                 <Route path="/checkout" element={<CheckoutPage />} />
                 <Route path="/order-confirmation/:orderId" element={<OrderConfirmationPage />} />
                 <Route path="/orders" element={<OrdersPage />} />

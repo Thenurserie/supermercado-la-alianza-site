@@ -1,12 +1,13 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../contexts/AuthContext';
 import { Lock, Mail, User, Phone, MapPin } from 'lucide-react';
 
 export default function LoginPage() {
   const { t } = useTranslation();
-  const [isSignUp, setIsSignUp] = useState(false);
+  const location = useLocation();
+  const [isSignUp, setIsSignUp] = useState(location.pathname === '/signup');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [firstName, setFirstName] = useState('');
@@ -246,19 +247,15 @@ export default function LoginPage() {
         </form>
 
         <div className="mt-6 text-center">
-          <button
-            onClick={() => {
-              setIsSignUp(!isSignUp);
-              setError('');
-              setSuccess('');
-            }}
+          <a
+            href={isSignUp ? '/login' : '/signup'}
             className="text-gray-600 hover:text-red-600 text-sm font-medium mb-4 block w-full"
           >
             {isSignUp
               ? t('login.alreadyHaveAccount')
               : t('login.dontHaveAccount')
             }
-          </button>
+          </a>
           <a href="/" className="text-red-600 hover:text-red-700 text-sm font-medium">
             {t('login.backToStore')}
           </a>
