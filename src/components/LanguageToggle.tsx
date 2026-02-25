@@ -19,7 +19,7 @@ export default function LanguageToggle() {
         <span>{i18n.language === 'es' ? 'EN' : 'ES'}</span>
       </button>
       <span className="text-[10px] text-gray-500 mt-0.5">
-        {i18n.language === 'es' ? 'Elige tu idioma' : 'Choose your language'}
+        {i18n.language === 'es' ? 'Choose your language' : 'Elige tu idioma'}
       </span>
     </div>
   );
