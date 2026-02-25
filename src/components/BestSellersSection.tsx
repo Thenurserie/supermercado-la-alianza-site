@@ -76,9 +76,9 @@ export default function BestSellersSection() {
         </div>
 
         <div className="text-center mt-12">
-          <button className="bg-gray-900 hover:bg-gray-800 text-white px-8 py-4 rounded-lg font-semibold transition transform hover:scale-105 shadow-lg">
+          <a href="/shop" className="inline-block bg-gray-900 hover:bg-gray-800 text-white px-8 py-4 rounded-lg font-semibold transition transform hover:scale-105 shadow-lg">
             {t('bestSellers.viewAll')}
-          </button>
+          </a>
         </div>
       </div>
     </section>
