@@ -1,13 +1,46 @@
-import { createClient } from '@supabase/supabase-js';
+// TODO: Wire up to Directus
+// Mock Supabase client - returns empty data for all queries
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+const mockResult = { data: null, error: null, count: 0 };
 
-if (!supabaseUrl || !supabaseAnonKey) {
-  throw new Error('Missing Supabase environment variables');
-}
+const mockQueryBuilder: any = {
+  select: () => mockQueryBuilder,
+  insert: () => Promise.resolve(mockResult),
+  update: () => mockQueryBuilder,
+  delete: () => mockQueryBuilder,
+  eq: () => mockQueryBuilder,
+  neq: () => mockQueryBuilder,
+  gt: () => mockQueryBuilder,
+  lt: () => mockQueryBuilder,
+  gte: () => mockQueryBuilder,
+  lte: () => mockQueryBuilder,
+  like: () => mockQueryBuilder,
+  ilike: () => mockQueryBuilder,
+  in: () => mockQueryBuilder,
+  order: () => mockQueryBuilder,
+  limit: () => mockQueryBuilder,
+  range: () => mockQueryBuilder,
+  single: () => Promise.resolve(mockResult),
+  maybeSingle: () => Promise.resolve(mockResult),
+  then: (resolve: any) => resolve(mockResult),
+};
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+const mockSubscription = { unsubscribe: () => {} };
+
+export const supabase = {
+  from: () => mockQueryBuilder,
+  rpc: () => Promise.resolve(mockResult),
+  auth: {
+    getSession: () => Promise.resolve({ data: { session: null }, error: null }),
+    onAuthStateChange: () => ({ data: { subscription: mockSubscription } }),
+    signInWithPassword: () => Promise.resolve({ data: { user: null, session: null }, error: null }),
+    signUp: () => Promise.resolve({ data: { user: null, session: null }, error: null }),
+    signOut: () => Promise.resolve({ error: null }),
+    admin: {
+      getUserById: () => Promise.resolve({ data: { user: null }, error: null }),
+    },
+  },
+} as any;
 
 export interface Category {
   id: string;

@@ -1,6 +1,11 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
-import { User } from '@supabase/supabase-js';
 import { supabase } from '../lib/supabase';
+
+// TODO: Wire up to Directus
+interface User {
+  id: string;
+  email?: string;
+}
 
 interface AdminAuthContextType {
   user: User | null;
@@ -23,7 +28,7 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
     }
     setLoading(false);
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event: any, session: any) => {
       const adminPath = window.location.pathname.startsWith('/admin');
       if (adminPath && session?.user) {
         setUser(session.user);
