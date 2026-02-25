@@ -1,46 +1,7 @@
 // TODO: Wire up to Directus
-// Mock Supabase client - returns empty data for all queries
+// Mock Supabase client — returns static demo data from mockData.ts
 
-const mockResult = { data: null, error: null, count: 0 };
-
-const mockQueryBuilder: any = {
-  select: () => mockQueryBuilder,
-  insert: () => Promise.resolve(mockResult),
-  update: () => mockQueryBuilder,
-  delete: () => mockQueryBuilder,
-  eq: () => mockQueryBuilder,
-  neq: () => mockQueryBuilder,
-  gt: () => mockQueryBuilder,
-  lt: () => mockQueryBuilder,
-  gte: () => mockQueryBuilder,
-  lte: () => mockQueryBuilder,
-  like: () => mockQueryBuilder,
-  ilike: () => mockQueryBuilder,
-  in: () => mockQueryBuilder,
-  order: () => mockQueryBuilder,
-  limit: () => mockQueryBuilder,
-  range: () => mockQueryBuilder,
-  single: () => Promise.resolve(mockResult),
-  maybeSingle: () => Promise.resolve(mockResult),
-  then: (resolve: any) => resolve(mockResult),
-};
-
-const mockSubscription = { unsubscribe: () => {} };
-
-export const supabase = {
-  from: () => mockQueryBuilder,
-  rpc: () => Promise.resolve(mockResult),
-  auth: {
-    getSession: () => Promise.resolve({ data: { session: null }, error: null }),
-    onAuthStateChange: () => ({ data: { subscription: mockSubscription } }),
-    signInWithPassword: () => Promise.resolve({ data: { user: null, session: null }, error: null }),
-    signUp: () => Promise.resolve({ data: { user: null, session: null }, error: null }),
-    signOut: () => Promise.resolve({ error: null }),
-    admin: {
-      getUserById: () => Promise.resolve({ data: { user: null }, error: null }),
-    },
-  },
-} as any;
+import { categories, products } from './mockData';
 
 export interface Category {
   id: string;
@@ -70,3 +31,116 @@ export interface Product {
   created_at: string;
   updated_at: string;
 }
+
+// Static data store keyed by table name
+const tables: Record<string, any[]> = {
+  products,
+  categories,
+  newsletter_subscribers: [],
+  delivery_zones: [],
+  coupons: [],
+  order_items: [],
+  loyalty_transactions: [],
+  loyalty_points: [],
+};
+
+function createQueryBuilder(tableName: string) {
+  const filters: Array<{ field: string; value: any }> = [];
+  let orderField: string | null = null;
+  let orderAscending = true;
+  let limitCount: number | null = null;
+  let isCount = false;
+
+  function resolve() {
+    let result = [...(tables[tableName] || [])];
+
+    for (const f of filters) {
+      result = result.filter((item) => item[f.field] === f.value);
+    }
+
+    if (orderField) {
+      const field = orderField;
+      const asc = orderAscending;
+      result.sort((a, b) => {
+        if (a[field] < b[field]) return asc ? -1 : 1;
+        if (a[field] > b[field]) return asc ? 1 : -1;
+        return 0;
+      });
+    }
+
+    if (limitCount !== null) {
+      result = result.slice(0, limitCount);
+    }
+
+    if (isCount) {
+      return { data: null, error: null, count: result.length };
+    }
+
+    return { data: result, error: null, count: result.length };
+  }
+
+  const builder: any = {
+    select: (_columns?: string, options?: any) => {
+      if (options?.count === 'exact') {
+        isCount = true;
+      }
+      return builder;
+    },
+    insert: () => Promise.resolve({ data: null, error: null }),
+    update: () => builder,
+    delete: () => builder,
+    eq: (field: string, value: any) => {
+      filters.push({ field, value });
+      return builder;
+    },
+    neq: () => builder,
+    gt: () => builder,
+    lt: () => builder,
+    gte: () => builder,
+    lte: () => builder,
+    like: () => builder,
+    ilike: () => builder,
+    in: () => builder,
+    order: (field: string, options?: { ascending?: boolean }) => {
+      orderField = field;
+      orderAscending = options?.ascending ?? true;
+      return builder;
+    },
+    limit: (count: number) => {
+      limitCount = count;
+      return builder;
+    },
+    range: () => builder,
+    single: () => {
+      const result = resolve();
+      return Promise.resolve({ data: result.data?.[0] ?? null, error: null });
+    },
+    maybeSingle: () => {
+      const result = resolve();
+      return Promise.resolve({ data: result.data?.[0] ?? null, error: null });
+    },
+    then: (onFulfilled: any, onRejected?: any) => {
+      const result = resolve();
+      return Promise.resolve(result).then(onFulfilled, onRejected);
+    },
+  };
+
+  return builder;
+}
+
+const mockSubscription = { unsubscribe: () => {} };
+
+export const supabase = {
+  from: (table: string) => createQueryBuilder(table),
+  rpc: () => Promise.resolve({ data: null, error: null, count: 0 }),
+  auth: {
+    getSession: () => Promise.resolve({ data: { session: null }, error: null }),
+    onAuthStateChange: () => ({ data: { subscription: mockSubscription } }),
+    signInWithPassword: () => Promise.resolve({ data: { user: null, session: null }, error: null }),
+    signUp: () => Promise.resolve({ data: { user: null, session: null }, error: null }),
+    signOut: () => Promise.resolve({ error: null }),
+    admin: {
+      getUserById: () => Promise.resolve({ data: { user: null }, error: null }),
+    },
+  },
+} as any;
