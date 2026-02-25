@@ -44,7 +44,7 @@ export default function AboutPage() {
           </div>
           <div className="relative">
             <img
-              src="https://images.pexels.com/photos/2673353/pexels-photo-2673353.jpeg?auto=compress&cs=tinysrgb&w=800"
+              src="/images/categories/cat_salsas_sauces.jpg"
               alt="Mexican market"
               className="rounded-lg shadow-xl w-full h-full object-cover"
             />
