@@ -130,17 +130,23 @@ function createQueryBuilder(tableName: string) {
 
 const mockSubscription = { unsubscribe: () => {} };
 
+const mockAdminUser = {
+  id: 'admin-demo-001',
+  email: 'admin@elmercadolatino.com',
+  role: 'admin',
+};
+
 export const supabase = {
   from: (table: string) => createQueryBuilder(table),
   rpc: () => Promise.resolve({ data: null, error: null, count: 0 }),
   auth: {
     getSession: () => Promise.resolve({ data: { session: null }, error: null }),
     onAuthStateChange: () => ({ data: { subscription: mockSubscription } }),
-    signInWithPassword: () => Promise.resolve({ data: { user: null, session: null }, error: null }),
-    signUp: () => Promise.resolve({ data: { user: null, session: null }, error: null }),
+    signInWithPassword: () => Promise.resolve({ data: { user: mockAdminUser, session: { user: mockAdminUser } }, error: null }),
+    signUp: () => Promise.resolve({ data: { user: mockAdminUser, session: { user: mockAdminUser } }, error: null }),
     signOut: () => Promise.resolve({ error: null }),
     admin: {
-      getUserById: () => Promise.resolve({ data: { user: null }, error: null }),
+      getUserById: () => Promise.resolve({ data: { user: mockAdminUser }, error: null }),
     },
   },
 } as any;
