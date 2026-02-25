@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { supabase, Product, Category } from '../lib/supabase';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
@@ -7,6 +8,7 @@ import ProductCard from '../components/ProductCard';
 import { ChevronRight, FolderTree } from 'lucide-react';
 
 export default function ShopPage() {
+  const { t } = useTranslation();
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
@@ -41,15 +43,15 @@ export default function ShopPage() {
       <div className="bg-gradient-to-r from-red-600 to-amber-600 py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2 text-white/80 text-sm mb-4">
-            <a href="/" className="hover:text-white">Home</a>
+            <a href="/" className="hover:text-white">{t('shop.breadcrumbHome')}</a>
             <ChevronRight className="h-4 w-4" />
-            <span className="text-white">Shop All Products</span>
+            <span className="text-white">{t('shop.title')}</span>
           </div>
           <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Shop All Products
+            {t('shop.title')}
           </h1>
           <p className="text-xl text-white/90">
-            Browse our complete collection of authentic Mexican products
+            {t('shop.subtitle')}
           </p>
         </div>
       </div>
@@ -60,7 +62,7 @@ export default function ShopPage() {
             <div className="bg-white border border-gray-200 rounded-lg p-6 sticky top-24">
               <div className="flex items-center gap-2 mb-6">
                 <FolderTree className="h-5 w-5 text-red-600" />
-                <h2 className="text-lg font-bold text-gray-900">Categories</h2>
+                <h2 className="text-lg font-bold text-gray-900">{t('shop.categories')}</h2>
               </div>
 
               <div className="space-y-2">
@@ -72,7 +74,7 @@ export default function ShopPage() {
                       : 'text-gray-700 hover:bg-gray-50'
                   }`}
                 >
-                  All Products ({products.length})
+                  {t('shop.allProducts')} ({products.length})
                 </Link>
 
                 {categories.map((category) => {
@@ -102,7 +104,7 @@ export default function ShopPage() {
                   to="/contact"
                   className="block text-center bg-gray-900 hover:bg-gray-800 text-white px-4 py-3 rounded-lg font-semibold transition"
                 >
-                  Need Help?
+                  {t('shop.needHelp')}
                 </Link>
               </div>
             </div>
@@ -111,24 +113,24 @@ export default function ShopPage() {
           <div className="lg:col-span-3">
             {loading ? (
               <div className="text-center py-12">
-                <p className="text-gray-600">Loading products...</p>
+                <p className="text-gray-600">{t('shop.loading')}</p>
               </div>
             ) : (
               <>
                 <div className="mb-8">
                   <h2 className="text-2xl font-bold text-gray-900 mb-2">
-                    {selectedCategoryData ? selectedCategoryData.name : 'All Products'}
+                    {selectedCategoryData ? selectedCategoryData.name : t('shop.allProducts')}
                   </h2>
                   <p className="text-gray-600">
-                    Showing {filteredProducts.length}{' '}
-                    {filteredProducts.length === 1 ? 'product' : 'products'}
+                    {t('shop.showing')} {filteredProducts.length}{' '}
+                    {filteredProducts.length === 1 ? t('shop.product') : t('shop.products')}
                   </p>
                 </div>
 
                 {filteredProducts.length === 0 ? (
                   <div className="text-center py-12">
                     <p className="text-gray-600 text-lg">
-                      No products found in this category.
+                      {t('shop.noProducts')}
                     </p>
                   </div>
                 ) : (

@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react';
 import { supabase, Product } from '../lib/supabase';
 import ProductCard from './ProductCard';
 import { Sparkles } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 export default function NewArrivalsSection() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
+  const { t } = useTranslation();
 
   useEffect(() => {
     async function fetchNewArrivals() {
@@ -35,11 +37,11 @@ export default function NewArrivalsSection() {
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 bg-amber-500 text-white px-4 py-2 rounded-full mb-4">
             <Sparkles className="h-5 w-5" />
-            <span className="font-semibold">New Arrivals</span>
+            <span className="font-semibold">{t('newArrivals.badge')}</span>
           </div>
-          <h2 className="text-4xl font-bold text-gray-900">Just Added</h2>
+          <h2 className="text-4xl font-bold text-gray-900">{t('newArrivals.title')}</h2>
           <p className="mt-4 text-xl text-gray-600">
-            Discover our latest authentic Mexican products
+            {t('newArrivals.subtitle')}
           </p>
         </div>
 

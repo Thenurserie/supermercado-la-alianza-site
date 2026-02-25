@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '../lib/supabase';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
@@ -29,6 +30,7 @@ interface OrderItem {
 }
 
 export default function OrderConfirmationPage() {
+  const { t } = useTranslation();
   const { orderId } = useParams<{ orderId: string }>();
   const [order, setOrder] = useState<Order | null>(null);
   const [orderItems, setOrderItems] = useState<OrderItem[]>([]);
@@ -68,7 +70,7 @@ export default function OrderConfirmationPage() {
         <Header />
         <div className="max-w-3xl mx-auto px-4 py-16 text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-red-600 mx-auto"></div>
-          <p className="mt-4 text-gray-600">Loading order details...</p>
+          <p className="mt-4 text-gray-600">{t('orderConfirmation.loading')}</p>
         </div>
         <Footer />
       </div>
@@ -81,15 +83,15 @@ export default function OrderConfirmationPage() {
         <Header />
         <div className="max-w-3xl mx-auto px-4 py-16 text-center">
           <Package className="h-24 w-24 text-gray-400 mx-auto mb-6" />
-          <h2 className="text-3xl font-bold text-gray-900 mb-4">Order Not Found</h2>
+          <h2 className="text-3xl font-bold text-gray-900 mb-4">{t('orderConfirmation.notFound')}</h2>
           <p className="text-gray-600 mb-8">
-            We couldn't find this order. Please check your order number and try again.
+            {t('orderConfirmation.notFoundMessage')}
           </p>
           <Link
             to="/"
             className="inline-block bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-lg font-semibold transition"
           >
-            Back to Home
+            {t('orderConfirmation.backToHome')}
           </Link>
         </div>
         <Footer />
@@ -105,10 +107,10 @@ export default function OrderConfirmationPage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <CheckCircle className="h-20 w-20 text-white mx-auto mb-4" />
           <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Order Confirmed!
+            {t('orderConfirmation.confirmed')}
           </h1>
           <p className="text-xl text-white/90">
-            Thank you for your order. We'll get started on it right away.
+            {t('orderConfirmation.thankYou')}
           </p>
         </div>
       </div>
@@ -117,10 +119,10 @@ export default function OrderConfirmationPage() {
         <div className="bg-gray-50 border-2 border-green-200 rounded-lg p-8 mb-8">
           <div className="text-center mb-6">
             <h2 className="text-2xl font-bold text-gray-900 mb-2">
-              Order #{order.order_number}
+              {t('orderConfirmation.orderNumber')} #{order.order_number}
             </h2>
             <p className="text-gray-600">
-              Placed on {new Date(order.created_at).toLocaleDateString()} at{' '}
+              {t('orderConfirmation.placedOn')} {new Date(order.created_at).toLocaleDateString()} {t('orderConfirmation.at')}{' '}
               {new Date(order.created_at).toLocaleTimeString()}
             </p>
           </div>
@@ -129,18 +131,18 @@ export default function OrderConfirmationPage() {
             <div className="bg-white rounded-lg p-6">
               <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
                 <Package className="h-5 w-5 text-red-600" />
-                Order Type
+                {t('orderConfirmation.orderType')}
               </h3>
               <p className="text-gray-700 capitalize flex items-center gap-2">
                 {order.order_type === 'delivery' ? (
                   <>
                     <MapPin className="h-4 w-4" />
-                    Delivery
+                    {t('orderConfirmation.delivery')}
                   </>
                 ) : (
                   <>
                     <Clock className="h-4 w-4" />
-                    Pickup
+                    {t('orderConfirmation.pickup')}
                   </>
                 )}
               </p>
@@ -149,7 +151,7 @@ export default function OrderConfirmationPage() {
             <div className="bg-white rounded-lg p-6">
               <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
                 <CheckCircle className="h-5 w-5 text-green-600" />
-                Status
+                {t('orderConfirmation.status')}
               </h3>
               <span className="inline-block px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm font-semibold capitalize">
                 {order.status}
@@ -160,7 +162,7 @@ export default function OrderConfirmationPage() {
 
         <div className="grid md:grid-cols-2 gap-8 mb-8">
           <div className="bg-white border border-gray-200 rounded-lg p-6">
-            <h3 className="text-xl font-bold text-gray-900 mb-4">Contact Information</h3>
+            <h3 className="text-xl font-bold text-gray-900 mb-4">{t('orderConfirmation.contactInfo')}</h3>
             <div className="space-y-3">
               <div className="flex items-center gap-3 text-gray-700">
                 <Mail className="h-5 w-5 text-gray-400" />
@@ -175,7 +177,7 @@ export default function OrderConfirmationPage() {
 
           <div className="bg-white border border-gray-200 rounded-lg p-6">
             <h3 className="text-xl font-bold text-gray-900 mb-4">
-              {order.order_type === 'delivery' ? 'Delivery Details' : 'Pickup Details'}
+              {order.order_type === 'delivery' ? t('orderConfirmation.deliveryDetails') : t('orderConfirmation.pickupDetails')}
             </h3>
             {order.order_type === 'delivery' && order.delivery_address ? (
               <div className="flex items-start gap-3 text-gray-700">
@@ -192,8 +194,8 @@ export default function OrderConfirmationPage() {
               <div className="flex items-start gap-3 text-gray-700">
                 <Calendar className="h-5 w-5 text-gray-400 mt-1" />
                 <div>
-                  <p className="font-semibold">Pickup Date:</p>
-                  <p>{order.pickup_date ? new Date(order.pickup_date).toLocaleDateString() : 'TBD'}</p>
+                  <p className="font-semibold">{t('orderConfirmation.pickupDate')}:</p>
+                  <p>{order.pickup_date ? new Date(order.pickup_date).toLocaleDateString() : t('orderConfirmation.tbd')}</p>
                 </div>
               </div>
             )}
@@ -202,13 +204,13 @@ export default function OrderConfirmationPage() {
 
         {order.special_instructions && (
           <div className="bg-amber-50 border border-amber-200 rounded-lg p-6 mb-8">
-            <h3 className="font-bold text-gray-900 mb-2">Special Instructions</h3>
+            <h3 className="font-bold text-gray-900 mb-2">{t('orderConfirmation.specialInstructions')}</h3>
             <p className="text-gray-700">{order.special_instructions}</p>
           </div>
         )}
 
         <div className="bg-white border border-gray-200 rounded-lg p-6 mb-8">
-          <h3 className="text-xl font-bold text-gray-900 mb-6">Order Items</h3>
+          <h3 className="text-xl font-bold text-gray-900 mb-6">{t('orderConfirmation.orderItems')}</h3>
           <div className="divide-y divide-gray-200">
             {orderItems.map((item, index) => (
               <div key={index} className="py-4 flex justify-between items-center">
@@ -226,7 +228,7 @@ export default function OrderConfirmationPage() {
           </div>
           <div className="border-t border-gray-200 pt-4 mt-4">
             <div className="flex justify-between text-2xl font-bold text-gray-900">
-              <span>Total</span>
+              <span>{t('orderConfirmation.total')}</span>
               <span>${order.total_amount.toFixed(2)}</span>
             </div>
           </div>
@@ -238,10 +240,10 @@ export default function OrderConfirmationPage() {
               <CheckCircle className="h-6 w-6 text-green-600" />
               <div>
                 <h3 className="font-bold text-green-900">
-                  You earned {order.points_earned} loyalty points!
+                  {t('orderConfirmation.earnedPoints', { points: order.points_earned })}
                 </h3>
                 <p className="text-sm text-green-700">
-                  Points worth ${(order.points_earned * 0.01).toFixed(2)} added to your account
+                  {t('orderConfirmation.pointsWorth', { value: (order.points_earned * 0.01).toFixed(2) })}
                 </p>
               </div>
             </div>
@@ -253,33 +255,33 @@ export default function OrderConfirmationPage() {
             to="/"
             className="inline-block bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-lg font-semibold transition"
           >
-            Continue Shopping
+            {t('orderConfirmation.continueShopping')}
           </Link>
           <Link
             to="/orders"
             className="inline-block border-2 border-gray-300 hover:border-gray-400 text-gray-700 px-8 py-4 rounded-lg font-semibold transition"
           >
-            View My Orders
+            {t('orderConfirmation.viewOrders')}
           </Link>
         </div>
 
         <div className="mt-8 bg-blue-50 border border-blue-200 rounded-lg p-6">
-          <h3 className="font-bold text-blue-900 mb-2">What's Next?</h3>
+          <h3 className="font-bold text-blue-900 mb-2">{t('orderConfirmation.whatsNext')}</h3>
           <ul className="space-y-2 text-blue-800">
             <li className="flex items-start gap-2">
               <CheckCircle className="h-5 w-5 mt-0.5 flex-shrink-0" />
-              <span>You'll receive an email confirmation shortly</span>
+              <span>{t('orderConfirmation.nextStep1')}</span>
             </li>
             <li className="flex items-start gap-2">
               <CheckCircle className="h-5 w-5 mt-0.5 flex-shrink-0" />
-              <span>We'll send you updates when your order status changes</span>
+              <span>{t('orderConfirmation.nextStep2')}</span>
             </li>
             <li className="flex items-start gap-2">
               <CheckCircle className="h-5 w-5 mt-0.5 flex-shrink-0" />
               <span>
                 {order.order_type === 'delivery'
-                  ? 'Your order will be delivered to your address'
-                  : 'You can pick up your order at the scheduled time'}
+                  ? t('orderConfirmation.nextStepDelivery')
+                  : t('orderConfirmation.nextStepPickup')}
               </span>
             </li>
           </ul>

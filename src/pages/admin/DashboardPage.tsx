@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '../../lib/supabase';
 import AdminLayout from '../../components/admin/AdminLayout';
 import { Package, FolderTree, Mail, TrendingUp } from 'lucide-react';
 
 export default function DashboardPage() {
+  const { t } = useTranslation();
   const [stats, setStats] = useState({
     totalProducts: 0,
     totalCategories: 0,
@@ -35,28 +37,28 @@ export default function DashboardPage() {
 
   const statCards = [
     {
-      title: 'Total Products',
+      title: t('adminDashboard.totalProducts'),
       value: stats.totalProducts,
       icon: Package,
       color: 'bg-blue-500',
       bgColor: 'bg-blue-50',
     },
     {
-      title: 'Categories',
+      title: t('adminDashboard.categories'),
       value: stats.totalCategories,
       icon: FolderTree,
       color: 'bg-green-500',
       bgColor: 'bg-green-50',
     },
     {
-      title: 'Subscribers',
+      title: t('adminDashboard.subscribers'),
       value: stats.totalSubscribers,
       icon: Mail,
       color: 'bg-amber-500',
       bgColor: 'bg-amber-50',
     },
     {
-      title: 'Best Sellers',
+      title: t('adminDashboard.bestSellers'),
       value: stats.bestSellers,
       icon: TrendingUp,
       color: 'bg-red-500',
@@ -67,8 +69,8 @@ export default function DashboardPage() {
   return (
     <AdminLayout>
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
-        <p className="text-gray-600 mt-2">Welcome to your store management panel</p>
+        <h1 className="text-3xl font-bold text-gray-900">{t('adminDashboard.title')}</h1>
+        <p className="text-gray-600 mt-2">{t('adminDashboard.welcome')}</p>
       </div>
 
       {loading ? (
@@ -99,7 +101,7 @@ export default function DashboardPage() {
       )}
 
       <div className="mt-8 bg-white rounded-lg shadow p-6">
-        <h2 className="text-xl font-bold text-gray-900 mb-4">Quick Actions</h2>
+        <h2 className="text-xl font-bold text-gray-900 mb-4">{t('adminDashboard.quickActions')}</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <a
             href="/admin/products"
@@ -107,8 +109,8 @@ export default function DashboardPage() {
           >
             <Package className="h-8 w-8 text-red-600" />
             <div>
-              <p className="font-semibold text-gray-900">Manage Products</p>
-              <p className="text-sm text-gray-600">Add or edit products</p>
+              <p className="font-semibold text-gray-900">{t('adminDashboard.manageProducts')}</p>
+              <p className="text-sm text-gray-600">{t('adminDashboard.manageProductsDesc')}</p>
             </div>
           </a>
           <a
@@ -117,8 +119,8 @@ export default function DashboardPage() {
           >
             <FolderTree className="h-8 w-8 text-red-600" />
             <div>
-              <p className="font-semibold text-gray-900">Manage Categories</p>
-              <p className="text-sm text-gray-600">Organize your catalog</p>
+              <p className="font-semibold text-gray-900">{t('adminDashboard.manageCategories')}</p>
+              <p className="text-sm text-gray-600">{t('adminDashboard.manageCategoriesDesc')}</p>
             </div>
           </a>
           <a
@@ -127,8 +129,8 @@ export default function DashboardPage() {
           >
             <Mail className="h-8 w-8 text-red-600" />
             <div>
-              <p className="font-semibold text-gray-900">View Subscribers</p>
-              <p className="text-sm text-gray-600">Newsletter contacts</p>
+              <p className="font-semibold text-gray-900">{t('adminDashboard.viewSubscribers')}</p>
+              <p className="text-sm text-gray-600">{t('adminDashboard.viewSubscribersDesc')}</p>
             </div>
           </a>
         </div>

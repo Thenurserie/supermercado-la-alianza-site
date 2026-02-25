@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../contexts/AuthContext';
-import { Store, Lock, Mail } from 'lucide-react';
+import { Lock, Mail } from 'lucide-react';
 
 export default function LoginPage() {
+  const { t } = useTranslation();
   const [isSignUp, setIsSignUp] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -26,7 +28,7 @@ export default function LoginPage() {
         setError(signUpError.message);
         setLoading(false);
       } else {
-        setSuccess('Account created successfully! You can now sign in.');
+        setSuccess(t('login.accountCreated'));
         setEmail('');
         setPassword('');
         setIsSignUp(false);
@@ -52,17 +54,17 @@ export default function LoginPage() {
             <img src="/image.png" alt="El Mercado Latino Logo" className="h-10 w-10 object-contain" />
           </div>
           <h1 className="text-3xl font-bold text-gray-900">
-            {isSignUp ? 'Create Account' : 'Sign In'}
+            {isSignUp ? t('login.createAccount') : t('login.signIn')}
           </h1>
           <p className="text-gray-600 mt-2">
-            {isSignUp ? 'Join our rewards program!' : 'Welcome back to El Mercado Latino'}
+            {isSignUp ? t('login.joinRewards') : t('login.welcomeBack')}
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
             <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-              Email Address
+              {t('login.emailAddress')}
             </label>
             <div className="relative">
               <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
@@ -73,14 +75,14 @@ export default function LoginPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-600"
-                placeholder="your@email.com"
+                placeholder={t('login.emailPlaceholder')}
               />
             </div>
           </div>
 
           <div>
             <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
-              Password
+              {t('login.password')}
             </label>
             <div className="relative">
               <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
@@ -114,8 +116,8 @@ export default function LoginPage() {
             className="w-full bg-red-600 hover:bg-red-700 disabled:bg-gray-400 text-white py-3 rounded-lg font-semibold transition"
           >
             {loading
-              ? (isSignUp ? 'Creating Account...' : 'Signing in...')
-              : (isSignUp ? 'Create Account' : 'Sign In')
+              ? (isSignUp ? t('login.creatingAccount') : t('login.signingIn'))
+              : (isSignUp ? t('login.createAccount') : t('login.signIn'))
             }
           </button>
         </form>
@@ -130,12 +132,12 @@ export default function LoginPage() {
             className="text-gray-600 hover:text-red-600 text-sm font-medium mb-4 block w-full"
           >
             {isSignUp
-              ? 'Already have an account? Sign In'
-              : "Don't have an account? Sign Up"
+              ? t('login.alreadyHaveAccount')
+              : t('login.dontHaveAccount')
             }
           </button>
           <a href="/" className="text-red-600 hover:text-red-700 text-sm font-medium">
-            ← Back to Store
+            {t('login.backToStore')}
           </a>
         </div>
       </div>

@@ -3,6 +3,7 @@ import { ShoppingCart, Star, Check, Eye } from 'lucide-react';
 import { useCart } from '../contexts/CartContext';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 interface ProductCardProps {
   product: Product;
@@ -11,6 +12,7 @@ interface ProductCardProps {
 export default function ProductCard({ product }: ProductCardProps) {
   const { addToCart } = useCart();
   const [added, setAdded] = useState(false);
+  const { t } = useTranslation();
 
   const hasDiscount = product.compare_at_price && product.compare_at_price > product.price;
   const discountPercent = hasDiscount
@@ -38,12 +40,12 @@ export default function ProductCard({ product }: ProductCardProps) {
         )}
         {product.stock_quantity < 10 && product.stock_quantity > 0 && (
           <div className="absolute top-3 left-3 bg-amber-500 text-white px-3 py-1 rounded-full text-xs font-semibold">
-            Low Stock
+            {t('productCard.lowStock')}
           </div>
         )}
         {product.stock_quantity === 0 && (
           <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
-            <span className="text-white font-bold text-lg">Out of Stock</span>
+            <span className="text-white font-bold text-lg">{t('productCard.outOfStock')}</span>
           </div>
         )}
       </div>
@@ -92,7 +94,7 @@ export default function ProductCard({ product }: ProductCardProps) {
             className="flex-1 bg-gray-800 hover:bg-gray-900 text-white py-3 rounded-lg font-semibold transition flex items-center justify-center gap-2"
           >
             <Eye className="h-5 w-5" />
-            View
+            {t('productCard.view')}
           </Link>
           <button
             onClick={handleAddToCart}
@@ -106,12 +108,12 @@ export default function ProductCard({ product }: ProductCardProps) {
             {added ? (
               <>
                 <Check className="h-5 w-5" />
-                Added!
+                {t('productCard.added')}
               </>
             ) : (
               <>
                 <ShoppingCart className="h-5 w-5" />
-                Add
+                {t('productCard.add')}
               </>
             )}
           </button>

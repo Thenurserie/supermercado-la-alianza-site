@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useCart } from '../contexts/CartContext';
 import { useAuth } from '../contexts/AuthContext';
 import { supabase } from '../lib/supabase';
@@ -41,6 +42,7 @@ export default function CheckoutPage() {
   const navigate = useNavigate();
   const { cart, cartTotal, clearCart } = useCart();
   const { user } = useAuth();
+  const { t } = useTranslation();
 
   const [orderType, setOrderType] = useState<'delivery' | 'pickup'>('delivery');
   const [deliveryZones, setDeliveryZones] = useState<DeliveryZone[]>([]);
@@ -114,22 +116,22 @@ export default function CheckoutPage() {
       .maybeSingle();
 
     if (error || !data) {
-      setCouponError('Invalid or expired coupon code');
+      setCouponError(t('checkout.invalidCoupon'));
       return;
     }
 
     if (data.valid_until && new Date(data.valid_until) < new Date()) {
-      setCouponError('This coupon has expired');
+      setCouponError(t('checkout.expiredCoupon'));
       return;
     }
 
     if (data.min_purchase > cartTotal) {
-      setCouponError(`Minimum purchase of $${data.min_purchase.toFixed(2)} required`);
+      setCouponError(t('checkout.minPurchase', { amount: data.min_purchase.toFixed(2) }));
       return;
     }
 
     if (data.usage_limit && data.usage_count >= data.usage_limit) {
-      setCouponError('This coupon has reached its usage limit');
+      setCouponError(t('checkout.usageLimitReached'));
       return;
     }
 
@@ -314,7 +316,7 @@ export default function CheckoutPage() {
       navigate(`/order-confirmation/${order.id}`);
     } catch (error) {
       console.error('Error creating order:', error);
-      alert('Failed to create order. Please try again.');
+      alert(t('checkout.orderFailed'));
     } finally {
       setLoading(false);
     }
@@ -326,7 +328,10 @@ export default function CheckoutPage() {
   }
 
   const getDayName = (day: number) => {
-    const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const days = [
+      t('checkout.sunday'), t('checkout.monday'), t('checkout.tuesday'),
+      t('checkout.wednesday'), t('checkout.thursday'), t('checkout.friday'), t('checkout.saturday')
+    ];
     return days[day];
   };
 
@@ -349,8 +354,8 @@ export default function CheckoutPage() {
 
       <div className="bg-gradient-to-r from-red-600 to-amber-600 py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Checkout</h1>
-          <p className="text-xl text-white/90">Complete your order</p>
+          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">{t('checkout.title')}</h1>
+          <p className="text-xl text-white/90">{t('checkout.subtitle')}</p>
         </div>
       </div>
 
@@ -358,7 +363,7 @@ export default function CheckoutPage() {
         <form onSubmit={handleSubmit} className="lg:grid lg:grid-cols-3 lg:gap-8">
           <div className="lg:col-span-2 space-y-6">
             <div className="bg-white border border-gray-200 rounded-lg p-6">
-              <h2 className="text-2xl font-bold text-gray-900 mb-6">Order Type</h2>
+              <h2 className="text-2xl font-bold text-gray-900 mb-6">{t('checkout.orderType')}</h2>
               <div className="grid grid-cols-2 gap-4">
                 <button
                   type="button"
@@ -370,7 +375,7 @@ export default function CheckoutPage() {
                   }`}
                 >
                   <Truck className="h-8 w-8 mx-auto mb-3 text-red-600" />
-                  <span className="font-semibold text-gray-900">Delivery</span>
+                  <span className="font-semibold text-gray-900">{t('checkout.delivery')}</span>
                 </button>
                 <button
                   type="button"
@@ -382,17 +387,17 @@ export default function CheckoutPage() {
                   }`}
                 >
                   <Clock className="h-8 w-8 mx-auto mb-3 text-red-600" />
-                  <span className="font-semibold text-gray-900">Pickup</span>
+                  <span className="font-semibold text-gray-900">{t('checkout.pickup')}</span>
                 </button>
               </div>
             </div>
 
             <div className="bg-white border border-gray-200 rounded-lg p-6">
-              <h2 className="text-2xl font-bold text-gray-900 mb-6">Contact Information</h2>
+              <h2 className="text-2xl font-bold text-gray-900 mb-6">{t('checkout.contactInfo')}</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="md:col-span-2">
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Full Name *
+                    {t('checkout.fullName')} *
                   </label>
                   <input
                     type="text"
@@ -404,7 +409,7 @@ export default function CheckoutPage() {
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Email *
+                    {t('checkout.email')} *
                   </label>
                   <input
                     type="email"
@@ -416,7 +421,7 @@ export default function CheckoutPage() {
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Phone *
+                    {t('checkout.phone')} *
                   </label>
                   <input
                     type="tel"
@@ -434,12 +439,12 @@ export default function CheckoutPage() {
                 <div className="bg-white border border-gray-200 rounded-lg p-6">
                   <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2">
                     <MapPin className="h-6 w-6" />
-                    Delivery Address
+                    {t('checkout.deliveryAddress')}
                   </h2>
                   <div className="space-y-4">
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Street Address *
+                        {t('checkout.streetAddress')} *
                       </label>
                       <input
                         type="text"
@@ -452,7 +457,7 @@ export default function CheckoutPage() {
                     <div className="grid grid-cols-3 gap-4">
                       <div>
                         <label className="block text-sm font-medium text-gray-700 mb-2">
-                          City *
+                          {t('checkout.city')} *
                         </label>
                         <input
                           type="text"
@@ -464,7 +469,7 @@ export default function CheckoutPage() {
                       </div>
                       <div>
                         <label className="block text-sm font-medium text-gray-700 mb-2">
-                          State *
+                          {t('checkout.state')} *
                         </label>
                         <input
                           type="text"
@@ -476,7 +481,7 @@ export default function CheckoutPage() {
                       </div>
                       <div>
                         <label className="block text-sm font-medium text-gray-700 mb-2">
-                          Zip Code *
+                          {t('checkout.zipCode')} *
                         </label>
                         <input
                           type="text"
@@ -489,7 +494,7 @@ export default function CheckoutPage() {
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Delivery Zone *
+                        {t('checkout.deliveryZone')} *
                       </label>
                       <select
                         required
@@ -497,10 +502,10 @@ export default function CheckoutPage() {
                         onChange={(e) => setSelectedZone(e.target.value)}
                         className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
                       >
-                        <option value="">Select a zone</option>
+                        <option value="">{t('checkout.selectZone')}</option>
                         {deliveryZones.map((zone) => (
                           <option key={zone.id} value={zone.id}>
-                            {zone.name} - ${zone.delivery_fee.toFixed(2)} (Min. order: $
+                            {zone.name} - ${zone.delivery_fee.toFixed(2)} ({t('checkout.minOrder')}: $
                             {zone.min_order_amount.toFixed(2)})
                           </option>
                         ))}
@@ -515,12 +520,12 @@ export default function CheckoutPage() {
               <div className="bg-white border border-gray-200 rounded-lg p-6">
                 <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2">
                   <Calendar className="h-6 w-6" />
-                  Pickup Details
+                  {t('checkout.pickupDetails')}
                 </h2>
                 <div className="space-y-4">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Pickup Date *
+                      {t('checkout.pickupDate')} *
                     </label>
                     <input
                       type="date"
@@ -533,7 +538,7 @@ export default function CheckoutPage() {
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Time Slot *
+                      {t('checkout.timeSlot')} *
                     </label>
                     <select
                       required
@@ -541,10 +546,10 @@ export default function CheckoutPage() {
                       onChange={(e) => setSelectedSlot(e.target.value)}
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
                     >
-                      <option value="">Select a time slot</option>
+                      <option value="">{t('checkout.selectTimeSlot')}</option>
                       {pickupSlots.map((slot) => (
                         <option key={slot.id} value={slot.id}>
-                          {getDayName(slot.day_of_week)} - {formatTime(slot.start_time)} to{' '}
+                          {getDayName(slot.day_of_week)} - {formatTime(slot.start_time)} {t('checkout.to')}{' '}
                           {formatTime(slot.end_time)}
                         </option>
                       ))}
@@ -556,7 +561,7 @@ export default function CheckoutPage() {
 
             <div className="bg-white border border-gray-200 rounded-lg p-6">
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Special Instructions
+                {t('checkout.specialInstructions')}
               </label>
               <textarea
                 value={formData.specialInstructions}
@@ -565,7 +570,7 @@ export default function CheckoutPage() {
                 }
                 rows={3}
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
-                placeholder="Any special requests or delivery notes..."
+                placeholder={t('checkout.specialPlaceholder')}
               />
             </div>
           </div>
@@ -575,7 +580,7 @@ export default function CheckoutPage() {
               <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">
                 <h2 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
                   <Tag className="h-5 w-5" />
-                  Promo Code
+                  {t('checkout.promoCode')}
                 </h2>
                 {!appliedCoupon ? (
                   <div className="flex gap-2">
@@ -583,7 +588,7 @@ export default function CheckoutPage() {
                       type="text"
                       value={couponCode}
                       onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
-                      placeholder="Enter code"
+                      placeholder={t('checkout.enterCode')}
                       className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
                     />
                     <button
@@ -591,7 +596,7 @@ export default function CheckoutPage() {
                       onClick={applyCoupon}
                       className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg font-semibold transition"
                     >
-                      Apply
+                      {t('checkout.apply')}
                     </button>
                   </div>
                 ) : (
@@ -602,7 +607,7 @@ export default function CheckoutPage() {
                       onClick={removeCoupon}
                       className="text-red-600 hover:text-red-700 text-sm font-semibold"
                     >
-                      Remove
+                      {t('checkout.removeCoupon')}
                     </button>
                   </div>
                 )}
@@ -613,10 +618,10 @@ export default function CheckoutPage() {
                 <div className="bg-amber-50 border border-amber-200 rounded-lg p-6">
                   <h2 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
                     <Gift className="h-5 w-5" />
-                    Loyalty Points
+                    {t('checkout.loyaltyPoints')}
                   </h2>
                   <p className="text-sm text-gray-600 mb-3">
-                    Available: {loyaltyPoints.points_balance} points (${' '}
+                    {t('checkout.available')}: {loyaltyPoints.points_balance} {t('checkout.points')} (${' '}
                     {(loyaltyPoints.points_balance * 0.01).toFixed(2)})
                   </p>
                   <div className="flex items-center gap-2">
@@ -633,55 +638,54 @@ export default function CheckoutPage() {
                       onClick={() => setPointsToRedeem(maxRedeemablePoints)}
                       className="px-3 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-sm font-semibold transition"
                     >
-                      Max
+                      {t('checkout.max')}
                     </button>
                   </div>
                   <p className="text-xs text-gray-500 mt-2">
-                    Max redeemable: {maxRedeemablePoints} points
+                    {t('checkout.maxRedeemable')}: {maxRedeemablePoints} {t('checkout.points')}
                   </p>
                 </div>
               )}
 
               <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">
-                <h2 className="text-xl font-bold text-gray-900 mb-4">Order Summary</h2>
+                <h2 className="text-xl font-bold text-gray-900 mb-4">{t('checkout.orderSummary')}</h2>
                 <div className="space-y-3">
                   <div className="flex justify-between text-gray-600">
-                    <span>Subtotal</span>
+                    <span>{t('checkout.subtotal')}</span>
                     <span>${cartTotal.toFixed(2)}</span>
                   </div>
                   {orderType === 'delivery' && (
                     <div className="flex justify-between text-gray-600">
-                      <span>Delivery Fee</span>
+                      <span>{t('checkout.deliveryFee')}</span>
                       <span>${calculateDeliveryFee().toFixed(2)}</span>
                     </div>
                   )}
                   {appliedCoupon && (
                     <div className="flex justify-between text-green-600">
-                      <span>Discount ({appliedCoupon.code})</span>
+                      <span>{t('checkout.discount')} ({appliedCoupon.code})</span>
                       <span>-${calculateDiscount().toFixed(2)}</span>
                     </div>
                   )}
                   {pointsToRedeem > 0 && (
                     <div className="flex justify-between text-amber-600">
-                      <span>Points Discount ({pointsToRedeem} pts)</span>
+                      <span>{t('checkout.pointsDiscount')} ({pointsToRedeem} pts)</span>
                       <span>-${calculatePointsDiscount().toFixed(2)}</span>
                     </div>
                   )}
                   <div className="flex justify-between text-gray-600">
-                    <span>Tax</span>
+                    <span>{t('checkout.tax')}</span>
                     <span>${calculateTax().toFixed(2)}</span>
                   </div>
                   <div className="border-t pt-3">
                     <div className="flex justify-between text-xl font-bold text-gray-900">
-                      <span>Total</span>
+                      <span>{t('checkout.total')}</span>
                       <span>${calculateTotal().toFixed(2)}</span>
                     </div>
                   </div>
                   {user && (
                     <div className="bg-green-50 border border-green-200 rounded-lg p-3">
                       <p className="text-sm text-green-800">
-                        You'll earn <strong>{calculatePointsEarned()} points</strong> with this
-                        order!
+                        {t('checkout.earnPoints', { points: calculatePointsEarned() })}
                       </p>
                     </div>
                   )}
@@ -693,11 +697,11 @@ export default function CheckoutPage() {
                   className="w-full bg-red-600 hover:bg-red-700 text-white py-4 rounded-lg font-semibold transition mt-6 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <CreditCard className="h-5 w-5" />
-                  {loading ? 'Processing...' : 'Place Order'}
+                  {loading ? t('checkout.processing') : t('checkout.placeOrder')}
                 </button>
 
                 <p className="text-center text-xs text-gray-500 mt-4">
-                  By placing this order, you agree to our terms and conditions
+                  {t('checkout.termsAgreement')}
                 </p>
               </div>
             </div>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../contexts/AuthContext';
 import { supabase } from '../lib/supabase';
 import Header from '../components/Header';
@@ -16,6 +17,7 @@ interface Order {
 }
 
 export default function OrdersPage() {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
@@ -73,15 +75,15 @@ export default function OrdersPage() {
         <Header />
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
           <Package className="h-24 w-24 text-gray-400 mx-auto mb-6" />
-          <h2 className="text-3xl font-bold text-gray-900 mb-4">Please Sign In</h2>
+          <h2 className="text-3xl font-bold text-gray-900 mb-4">{t('orders.signInRequired')}</h2>
           <p className="text-gray-600 mb-8">
-            You need to be signed in to view your orders.
+            {t('orders.signInMessage')}
           </p>
           <Link
             to="/login"
             className="inline-block bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-lg font-semibold transition"
           >
-            Sign In
+            {t('orders.signIn')}
           </Link>
         </main>
         <Footer />
@@ -95,7 +97,7 @@ export default function OrdersPage() {
         <Header />
         <div className="max-w-7xl mx-auto px-4 py-16 text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-red-600 mx-auto"></div>
-          <p className="mt-4 text-gray-600">Loading your orders...</p>
+          <p className="mt-4 text-gray-600">{t('orders.loading')}</p>
         </div>
         <Footer />
       </div>
@@ -109,12 +111,12 @@ export default function OrdersPage() {
       <div className="bg-gradient-to-r from-red-600 to-amber-600 py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2 text-white/80 text-sm mb-4">
-            <a href="/" className="hover:text-white">Home</a>
+            <a href="/" className="hover:text-white">{t('common.home')}</a>
             <ChevronRight className="h-4 w-4" />
-            <span className="text-white">My Orders</span>
+            <span className="text-white">{t('orders.breadcrumb')}</span>
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">My Orders</h1>
-          <p className="text-xl text-white/90">Track and manage your orders</p>
+          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">{t('orders.title')}</h1>
+          <p className="text-xl text-white/90">{t('orders.subtitle')}</p>
         </div>
       </div>
 
@@ -122,15 +124,15 @@ export default function OrdersPage() {
         {orders.length === 0 ? (
           <div className="text-center py-16">
             <Package className="h-24 w-24 text-gray-400 mx-auto mb-6" />
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">No Orders Yet</h2>
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">{t('orders.noOrders')}</h2>
             <p className="text-gray-600 mb-8">
-              You haven't placed any orders yet. Start shopping to see your orders here.
+              {t('orders.noOrdersMessage')}
             </p>
             <Link
               to="/shop"
               className="inline-block bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-lg font-semibold transition"
             >
-              Start Shopping
+              {t('orders.startShopping')}
             </Link>
           </div>
         ) : (
@@ -146,11 +148,11 @@ export default function OrdersPage() {
                     <div className="flex items-center gap-3 mb-2">
                       {getStatusIcon(order.status)}
                       <h3 className="text-xl font-bold text-gray-900">
-                        Order #{order.order_number}
+                        {t('orders.orderNumber')} #{order.order_number}
                       </h3>
                     </div>
                     <p className="text-gray-600 mb-2">
-                      Placed on {new Date(order.created_at).toLocaleDateString()} at{' '}
+                      {t('orders.placedOn')} {new Date(order.created_at).toLocaleDateString()} {t('orders.at')}{' '}
                       {new Date(order.created_at).toLocaleTimeString()}
                     </p>
                     <div className="flex items-center gap-3">
@@ -165,12 +167,12 @@ export default function OrdersPage() {
                         {order.order_type === 'delivery' ? (
                           <>
                             <Package className="h-4 w-4" />
-                            Delivery
+                            {t('orders.delivery')}
                           </>
                         ) : (
                           <>
                             <Clock className="h-4 w-4" />
-                            Pickup
+                            {t('orders.pickup')}
                           </>
                         )}
                       </span>

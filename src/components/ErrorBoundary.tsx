@@ -1,6 +1,7 @@
 import { Component, ErrorInfo, ReactNode } from 'react';
+import { withTranslation, WithTranslation } from 'react-i18next';
 
-interface Props {
+interface Props extends WithTranslation {
   children: ReactNode;
 }
 
@@ -24,13 +25,15 @@ class ErrorBoundary extends Component<Props, State> {
   }
 
   public render() {
+    const { t } = this.props;
+
     if (this.state.hasError) {
       return (
         <div className="min-h-screen flex items-center justify-center bg-gray-100 p-4">
           <div className="max-w-md w-full bg-white rounded-lg shadow-lg p-6">
-            <h1 className="text-2xl font-bold text-red-600 mb-4">Something went wrong</h1>
+            <h1 className="text-2xl font-bold text-red-600 mb-4">{t('errorBoundary.title')}</h1>
             <p className="text-gray-600 mb-4">
-              The application encountered an error. Please try refreshing the page.
+              {t('errorBoundary.message')}
             </p>
             {this.state.error && (
               <pre className="bg-gray-100 p-4 rounded text-sm overflow-auto">
@@ -41,7 +44,7 @@ class ErrorBoundary extends Component<Props, State> {
               onClick={() => window.location.reload()}
               className="mt-4 w-full bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-lg font-semibold transition"
             >
-              Reload Page
+              {t('errorBoundary.reload')}
             </button>
           </div>
         </div>
@@ -52,4 +55,4 @@ class ErrorBoundary extends Component<Props, State> {
   }
 }
 
-export default ErrorBoundary;
+export default withTranslation()(ErrorBoundary);

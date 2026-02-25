@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Award, TrendingUp, Users, Search, Gift } from 'lucide-react';
 import AdminLayout from '../../components/admin/AdminLayout';
 import { supabase } from '../../lib/supabase';
@@ -22,6 +23,7 @@ interface LoyaltyStats {
 }
 
 export default function LoyaltyMembersPage() {
+  const { t } = useTranslation();
   const [members, setMembers] = useState<LoyaltyMember[]>([]);
   const [filteredMembers, setFilteredMembers] = useState<LoyaltyMember[]>([]);
   const [stats, setStats] = useState<LoyaltyStats>({
@@ -163,15 +165,15 @@ export default function LoyaltyMembersPage() {
   return (
     <AdminLayout>
       <div className="mb-8">
-        <h1 className="text-3xl font-bold mb-2">Loyalty Members</h1>
-        <p className="text-gray-600">Manage customer loyalty points and membership</p>
+        <h1 className="text-3xl font-bold mb-2">{t('adminLoyalty.title')}</h1>
+        <p className="text-gray-600">{t('adminLoyalty.subtitle')}</p>
       </div>
 
       <div className="grid md:grid-cols-4 gap-6 mb-8">
         <div className="bg-white rounded-lg shadow-md p-6">
           <div className="flex items-center gap-3 mb-2">
             <Users className="w-6 h-6 text-blue-600" />
-            <h3 className="font-semibold text-gray-700">Total Members</h3>
+            <h3 className="font-semibold text-gray-700">{t('adminLoyalty.totalMembers')}</h3>
           </div>
           <p className="text-3xl font-bold text-blue-600">{stats.totalMembers}</p>
         </div>
@@ -179,7 +181,7 @@ export default function LoyaltyMembersPage() {
         <div className="bg-white rounded-lg shadow-md p-6">
           <div className="flex items-center gap-3 mb-2">
             <TrendingUp className="w-6 h-6 text-green-600" />
-            <h3 className="font-semibold text-gray-700">Points Issued</h3>
+            <h3 className="font-semibold text-gray-700">{t('adminLoyalty.pointsIssued')}</h3>
           </div>
           <p className="text-3xl font-bold text-green-600">
             {stats.totalPointsIssued.toLocaleString()}
@@ -189,7 +191,7 @@ export default function LoyaltyMembersPage() {
         <div className="bg-white rounded-lg shadow-md p-6">
           <div className="flex items-center gap-3 mb-2">
             <Gift className="w-6 h-6 text-purple-600" />
-            <h3 className="font-semibold text-gray-700">Points Redeemed</h3>
+            <h3 className="font-semibold text-gray-700">{t('adminLoyalty.pointsRedeemed')}</h3>
           </div>
           <p className="text-3xl font-bold text-purple-600">
             {stats.totalPointsRedeemed.toLocaleString()}
@@ -199,7 +201,7 @@ export default function LoyaltyMembersPage() {
         <div className="bg-white rounded-lg shadow-md p-6">
           <div className="flex items-center gap-3 mb-2">
             <Award className="w-6 h-6 text-orange-600" />
-            <h3 className="font-semibold text-gray-700">Active Members</h3>
+            <h3 className="font-semibold text-gray-700">{t('adminLoyalty.activeMembers')}</h3>
           </div>
           <p className="text-3xl font-bold text-orange-600">{stats.activeMembers}</p>
         </div>
@@ -211,7 +213,7 @@ export default function LoyaltyMembersPage() {
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
             <input
               type="text"
-              placeholder="Search by email..."
+              placeholder={t('adminLoyalty.searchPlaceholder')}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
@@ -223,27 +225,27 @@ export default function LoyaltyMembersPage() {
             onChange={(e) => setSelectedTier(e.target.value)}
             className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           >
-            <option value="all">All Tiers</option>
-            <option value="bronze">Bronze</option>
-            <option value="silver">Silver</option>
-            <option value="gold">Gold</option>
-            <option value="platinum">Platinum</option>
+            <option value="all">{t('adminLoyalty.allTiers')}</option>
+            <option value="bronze">{t('adminLoyalty.bronze')}</option>
+            <option value="silver">{t('adminLoyalty.silver')}</option>
+            <option value="gold">{t('adminLoyalty.gold')}</option>
+            <option value="platinum">{t('adminLoyalty.platinum')}</option>
           </select>
         </div>
 
         {loading ? (
-          <div className="text-center py-8">Loading...</div>
+          <div className="text-center py-8">{t('adminLoyalty.loading')}</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
                 <tr className="border-b">
-                  <th className="text-left py-3 px-4 font-semibold">Member</th>
-                  <th className="text-left py-3 px-4 font-semibold">Tier</th>
-                  <th className="text-right py-3 px-4 font-semibold">Current Points</th>
-                  <th className="text-right py-3 px-4 font-semibold">Lifetime Points</th>
-                  <th className="text-right py-3 px-4 font-semibold">Redeemed</th>
-                  <th className="text-center py-3 px-4 font-semibold">Actions</th>
+                  <th className="text-left py-3 px-4 font-semibold">{t('adminLoyalty.member')}</th>
+                  <th className="text-left py-3 px-4 font-semibold">{t('adminLoyalty.tier')}</th>
+                  <th className="text-right py-3 px-4 font-semibold">{t('adminLoyalty.currentPoints')}</th>
+                  <th className="text-right py-3 px-4 font-semibold">{t('adminLoyalty.lifetimePoints')}</th>
+                  <th className="text-right py-3 px-4 font-semibold">{t('adminLoyalty.redeemed')}</th>
+                  <th className="text-center py-3 px-4 font-semibold">{t('adminLoyalty.actions')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -253,7 +255,7 @@ export default function LoyaltyMembersPage() {
                       <div>
                         <p className="font-medium">{member.user_email}</p>
                         <p className="text-sm text-gray-500">
-                          Member since {new Date(member.created_at).toLocaleDateString()}
+                          {t('adminLoyalty.memberSince')} {new Date(member.created_at).toLocaleDateString()}
                         </p>
                       </div>
                     </td>
@@ -281,14 +283,14 @@ export default function LoyaltyMembersPage() {
                         <div className="flex flex-col gap-2">
                           <input
                             type="number"
-                            placeholder="Points (+/-)"
+                            placeholder={t('adminLoyalty.pointsPlaceholder')}
                             value={pointsAdjustment}
                             onChange={(e) => setPointsAdjustment(e.target.value)}
                             className="px-2 py-1 border rounded text-sm"
                           />
                           <input
                             type="text"
-                            placeholder="Reason"
+                            placeholder={t('adminLoyalty.reasonPlaceholder')}
                             value={adjustmentReason}
                             onChange={(e) => setAdjustmentReason(e.target.value)}
                             className="px-2 py-1 border rounded text-sm"
@@ -298,7 +300,7 @@ export default function LoyaltyMembersPage() {
                               onClick={() => handleAdjustPoints(member.id)}
                               className="px-3 py-1 bg-blue-600 text-white rounded text-sm hover:bg-blue-700"
                             >
-                              Save
+                              {t('adminLoyalty.save')}
                             </button>
                             <button
                               onClick={() => {
@@ -308,7 +310,7 @@ export default function LoyaltyMembersPage() {
                               }}
                               className="px-3 py-1 bg-gray-300 rounded text-sm hover:bg-gray-400"
                             >
-                              Cancel
+                              {t('adminLoyalty.cancel')}
                             </button>
                           </div>
                         </div>
@@ -317,7 +319,7 @@ export default function LoyaltyMembersPage() {
                           onClick={() => setAdjustingPoints(member.id)}
                           className="text-blue-600 hover:text-blue-800 font-medium text-sm"
                         >
-                          Adjust Points
+                          {t('adminLoyalty.adjustPoints')}
                         </button>
                       )}
                     </td>
@@ -327,7 +329,7 @@ export default function LoyaltyMembersPage() {
             </table>
             {filteredMembers.length === 0 && (
               <div className="text-center py-8 text-gray-500">
-                No members found
+                {t('adminLoyalty.noMembers')}
               </div>
             )}
           </div>

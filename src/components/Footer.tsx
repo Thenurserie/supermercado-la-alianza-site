@@ -1,7 +1,10 @@
 import { Store, Facebook, Instagram, Twitter, Mail, Phone, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 export default function Footer() {
+  const { t } = useTranslation();
+
   return (
     <footer className="bg-gray-900 text-gray-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -11,11 +14,11 @@ export default function Footer() {
               <img src="/image.png" alt="El Mercado Latino Logo" className="h-10 w-10 object-contain" />
               <div>
                 <h3 className="text-white font-bold text-lg">El Mercado Latino</h3>
-                <p className="text-xs text-gray-400">Authentic Mexican Products</p>
+                <p className="text-xs text-gray-400">{t('header.subtitle')}</p>
               </div>
             </Link>
             <p className="text-sm mb-4">
-              Your trusted source for authentic Mexican products since 2010. We bring the flavors of Mexico directly to your home.
+              {t('footer.description')}
             </p>
             <div className="flex gap-3">
               <a href="#" className="bg-gray-800 hover:bg-red-600 p-2 rounded-lg transition">
@@ -31,31 +34,31 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-white font-semibold mb-4">Quick Links</h3>
+            <h3 className="text-white font-semibold mb-4">{t('footer.quickLinks')}</h3>
             <ul className="space-y-2 text-sm">
-              <li><Link to="/about" className="hover:text-red-500 transition">About Us</Link></li>
-              <li><Link to="/shop" className="hover:text-red-500 transition">Shop All Products</Link></li>
-              <li><Link to="/#best-sellers" className="hover:text-red-500 transition">Best Sellers</Link></li>
-              <li><Link to="/#new-arrivals" className="hover:text-red-500 transition">New Arrivals</Link></li>
-              <li><Link to="/contact" className="hover:text-red-500 transition">Contact Us</Link></li>
-              <li><Link to="/admin/login" className="hover:text-red-500 transition">Admin Login</Link></li>
+              <li><Link to="/about" className="hover:text-red-500 transition">{t('footer.aboutUs')}</Link></li>
+              <li><Link to="/shop" className="hover:text-red-500 transition">{t('footer.shopAll')}</Link></li>
+              <li><Link to="/#best-sellers" className="hover:text-red-500 transition">{t('footer.bestSellers')}</Link></li>
+              <li><Link to="/#new-arrivals" className="hover:text-red-500 transition">{t('footer.newArrivals')}</Link></li>
+              <li><Link to="/contact" className="hover:text-red-500 transition">{t('footer.contactUs')}</Link></li>
+              <li><Link to="/admin/login" className="hover:text-red-500 transition">{t('footer.adminLogin')}</Link></li>
             </ul>
           </div>
 
           <div>
-            <h3 className="text-white font-semibold mb-4">Customer Service</h3>
+            <h3 className="text-white font-semibold mb-4">{t('footer.customerService')}</h3>
             <ul className="space-y-2 text-sm">
-              <li><Link to="/contact" className="hover:text-red-500 transition">Contact Us</Link></li>
-              <li><Link to="/shipping" className="hover:text-red-500 transition">Shipping Information</Link></li>
-              <li><Link to="/returns" className="hover:text-red-500 transition">Returns & Exchanges</Link></li>
-              <li><Link to="/faq" className="hover:text-red-500 transition">FAQ</Link></li>
-              <li><Link to="/contact" className="hover:text-red-500 transition">Track Order</Link></li>
-              <li><Link to="/contact" className="hover:text-red-500 transition">Wholesale Inquiries</Link></li>
+              <li><Link to="/contact" className="hover:text-red-500 transition">{t('footer.contactUs')}</Link></li>
+              <li><Link to="/shipping" className="hover:text-red-500 transition">{t('footer.shippingInfo')}</Link></li>
+              <li><Link to="/returns" className="hover:text-red-500 transition">{t('footer.returnsExchanges')}</Link></li>
+              <li><Link to="/faq" className="hover:text-red-500 transition">{t('footer.faq')}</Link></li>
+              <li><Link to="/contact" className="hover:text-red-500 transition">{t('footer.trackOrder')}</Link></li>
+              <li><Link to="/contact" className="hover:text-red-500 transition">{t('footer.wholesale')}</Link></li>
             </ul>
           </div>
 
           <div>
-            <h3 className="text-white font-semibold mb-4">Contact Info</h3>
+            <h3 className="text-white font-semibold mb-4">{t('footer.contactInfo')}</h3>
             <ul className="space-y-3 text-sm">
               <li className="flex items-start gap-2">
                 <MapPin className="h-5 w-5 text-red-500 flex-shrink-0 mt-0.5" />
@@ -75,20 +78,20 @@ export default function Footer() {
               </li>
             </ul>
             <div className="mt-4 text-sm">
-              <p className="font-semibold text-white mb-1">Store Hours</p>
-              <p>Mon-Sat: 8:00 AM - 8:00 PM</p>
-              <p>Sunday: 9:00 AM - 6:00 PM</p>
+              <p className="font-semibold text-white mb-1">{t('footer.storeHours')}</p>
+              <p>{t('footer.monSat')}</p>
+              <p>{t('footer.sunday')}</p>
             </div>
           </div>
         </div>
 
         <div className="border-t border-gray-800 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
-            <p>&copy; 2024 El Mercado Latino. All rights reserved.</p>
+            <p>{t('footer.copyright')}</p>
             <div className="flex gap-6">
-              <a href="#" className="hover:text-red-500 transition">Privacy Policy</a>
-              <a href="#" className="hover:text-red-500 transition">Terms of Service</a>
-              <a href="#" className="hover:text-red-500 transition">Accessibility</a>
+              <a href="#" className="hover:text-red-500 transition">{t('footer.privacyPolicy')}</a>
+              <a href="#" className="hover:text-red-500 transition">{t('footer.termsOfService')}</a>
+              <a href="#" className="hover:text-red-500 transition">{t('footer.accessibility')}</a>
             </div>
           </div>
         </div>

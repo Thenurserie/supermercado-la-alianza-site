@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '../../lib/supabase';
 import AdminLayout from '../../components/admin/AdminLayout';
 import { Mail, Trash2, Download } from 'lucide-react';
@@ -10,6 +11,7 @@ interface Subscriber {
 }
 
 export default function SubscribersPage() {
+  const { t } = useTranslation();
   const [subscribers, setSubscribers] = useState<Subscriber[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -30,7 +32,7 @@ export default function SubscribersPage() {
   }
 
   const handleDelete = async (id: string) => {
-    if (!confirm('Are you sure you want to remove this subscriber?')) return;
+    if (!confirm(t('adminSubscribers.confirmDelete'))) return;
 
     const { error } = await supabase.from('newsletter_subscribers').delete().eq('id', id);
 
@@ -57,9 +59,9 @@ export default function SubscribersPage() {
       <div className="mb-8">
         <div className="flex justify-between items-center">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">Newsletter Subscribers</h1>
+            <h1 className="text-3xl font-bold text-gray-900">{t('adminSubscribers.title')}</h1>
             <p className="text-gray-600 mt-2">
-              Manage your newsletter contacts ({subscribers.length} total)
+              {t('adminSubscribers.subtitle')} ({subscribers.length} {t('adminSubscribers.total')})
             </p>
           </div>
           {subscribers.length > 0 && (
@@ -68,7 +70,7 @@ export default function SubscribersPage() {
               className="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-semibold transition"
             >
               <Download className="h-5 w-5" />
-              Export CSV
+              {t('adminSubscribers.exportCsv')}
             </button>
           )}
         </div>
@@ -76,14 +78,14 @@ export default function SubscribersPage() {
 
       {loading ? (
         <div className="text-center py-12">
-          <p className="text-gray-600">Loading subscribers...</p>
+          <p className="text-gray-600">{t('adminSubscribers.loading')}</p>
         </div>
       ) : subscribers.length === 0 ? (
         <div className="bg-white rounded-lg shadow p-12 text-center">
           <Mail className="h-16 w-16 text-gray-400 mx-auto mb-4" />
-          <h3 className="text-xl font-semibold text-gray-900 mb-2">No subscribers yet</h3>
+          <h3 className="text-xl font-semibold text-gray-900 mb-2">{t('adminSubscribers.noSubscribers')}</h3>
           <p className="text-gray-600">
-            When customers subscribe to your newsletter, they'll appear here.
+            {t('adminSubscribers.noSubscribersText')}
           </p>
         </div>
       ) : (
@@ -93,13 +95,13 @@ export default function SubscribersPage() {
               <thead className="bg-gray-50">
                 <tr>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Email Address
+                    {t('adminSubscribers.emailAddress')}
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Subscribed At
+                    {t('adminSubscribers.subscribedAt')}
                   </th>
                   <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Actions
+                    {t('adminSubscribers.actions')}
                   </th>
                 </tr>
               </thead>

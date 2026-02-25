@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { supabase, Category } from '../../lib/supabase';
 import AdminLayout from '../../components/admin/AdminLayout';
 import { Plus, Edit, Trash2, X } from 'lucide-react';
 
 export default function CategoriesPage() {
+  const { t } = useTranslation();
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
@@ -47,7 +49,7 @@ export default function CategoriesPage() {
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm('Are you sure you want to delete this category?')) return;
+    if (!confirm(t('adminCategories.confirmDelete'))) return;
 
     const { error } = await supabase.from('categories').delete().eq('id', id);
 
@@ -96,8 +98,8 @@ export default function CategoriesPage() {
       <div className="mb-8">
         <div className="flex justify-between items-center">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">Categories</h1>
-            <p className="text-gray-600 mt-2">Organize your products</p>
+            <h1 className="text-3xl font-bold text-gray-900">{t('adminCategories.title')}</h1>
+            <p className="text-gray-600 mt-2">{t('adminCategories.subtitle')}</p>
           </div>
           <button
             onClick={() => {
@@ -108,14 +110,14 @@ export default function CategoriesPage() {
             className="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg font-semibold transition"
           >
             <Plus className="h-5 w-5" />
-            Add Category
+            {t('adminCategories.addCategory')}
           </button>
         </div>
       </div>
 
       {loading ? (
         <div className="text-center py-12">
-          <p className="text-gray-600">Loading categories...</p>
+          <p className="text-gray-600">{t('adminCategories.loading')}</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -139,7 +141,7 @@ export default function CategoriesPage() {
                   </div>
                   {category.featured && (
                     <span className="px-2 py-1 bg-amber-100 text-amber-800 rounded text-xs font-medium">
-                      Featured
+                      {t('adminCategories.featured')}
                     </span>
                   )}
                 </div>
@@ -148,7 +150,7 @@ export default function CategoriesPage() {
                 </p>
                 <div className="flex items-center justify-between">
                   <span className="text-sm text-gray-500">
-                    Order: {category.display_order}
+                    {t('adminCategories.order')}: {category.display_order}
                   </span>
                   <div className="flex gap-2">
                     <button
@@ -176,7 +178,7 @@ export default function CategoriesPage() {
           <div className="bg-white rounded-lg max-w-2xl w-full p-6">
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-2xl font-bold text-gray-900">
-                {editingCategory ? 'Edit Category' : 'Add New Category'}
+                {editingCategory ? t('adminCategories.editCategory') : t('adminCategories.addNewCategory')}
               </h2>
               <button
                 onClick={() => {
@@ -192,7 +194,7 @@ export default function CategoriesPage() {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Category Name
+                  {t('adminCategories.categoryName')}
                 </label>
                 <input
                   type="text"
@@ -205,7 +207,7 @@ export default function CategoriesPage() {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Slug (URL-friendly name)
+                  {t('adminCategories.slug')}
                 </label>
                 <input
                   type="text"
@@ -218,7 +220,7 @@ export default function CategoriesPage() {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Description
+                  {t('adminCategories.description')}
                 </label>
                 <textarea
                   value={formData.description}
@@ -230,7 +232,7 @@ export default function CategoriesPage() {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Image URL
+                  {t('adminCategories.imageUrl')}
                 </label>
                 <input
                   type="url"
@@ -242,7 +244,7 @@ export default function CategoriesPage() {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Display Order
+                  {t('adminCategories.displayOrder')}
                 </label>
                 <input
                   type="number"
@@ -261,7 +263,7 @@ export default function CategoriesPage() {
                     className="w-4 h-4 text-red-600 focus:ring-red-600 rounded"
                   />
                   <span className="text-sm font-medium text-gray-700">
-                    Feature on homepage
+                    {t('adminCategories.featureOnHomepage')}
                   </span>
                 </label>
               </div>
@@ -275,13 +277,13 @@ export default function CategoriesPage() {
                   }}
                   className="px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition"
                 >
-                  Cancel
+                  {t('adminCategories.cancel')}
                 </button>
                 <button
                   type="submit"
                   className="px-6 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg font-semibold transition"
                 >
-                  {editingCategory ? 'Update Category' : 'Create Category'}
+                  {editingCategory ? t('adminCategories.updateCategory') : t('adminCategories.createCategory')}
                 </button>
               </div>
             </form>

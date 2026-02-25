@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Gift, Plus, Edit2, Trash2, Save, X } from 'lucide-react';
 import AdminLayout from '../../components/admin/AdminLayout';
 import { supabase } from '../../lib/supabase';
@@ -25,6 +26,7 @@ interface LoyaltyTier {
 }
 
 export default function RewardsManagementPage() {
+  const { t } = useTranslation();
   const [rewards, setRewards] = useState<LoyaltyReward[]>([]);
   const [tiers, setTiers] = useState<LoyaltyTier[]>([]);
   const [loading, setLoading] = useState(true);
@@ -128,7 +130,7 @@ export default function RewardsManagementPage() {
   };
 
   const handleDeleteReward = async (id: string) => {
-    if (!confirm('Are you sure you want to delete this reward?')) return;
+    if (!confirm(t('adminRewards.confirmDelete'))) return;
 
     const { error } = await supabase
       .from('loyalty_rewards')
@@ -163,8 +165,8 @@ export default function RewardsManagementPage() {
   return (
     <AdminLayout>
       <div className="mb-8">
-        <h1 className="text-3xl font-bold mb-2">Rewards Management</h1>
-        <p className="text-gray-600">Configure rewards catalog and membership tiers</p>
+        <h1 className="text-3xl font-bold mb-2">{t('adminRewards.title')}</h1>
+        <p className="text-gray-600">{t('adminRewards.subtitle')}</p>
       </div>
 
       <div className="grid lg:grid-cols-2 gap-8">
@@ -173,30 +175,30 @@ export default function RewardsManagementPage() {
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-2xl font-bold flex items-center gap-2">
                 <Gift className="w-6 h-6" />
-                Rewards Catalog
+                {t('adminRewards.rewardsCatalog')}
               </h2>
               <button
                 onClick={() => setShowAddReward(true)}
                 className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700"
               >
                 <Plus className="w-4 h-4" />
-                Add Reward
+                {t('adminRewards.addReward')}
               </button>
             </div>
 
             {showAddReward && (
               <div className="border rounded-lg p-4 mb-4 bg-gray-50">
-                <h3 className="font-bold mb-3">New Reward</h3>
+                <h3 className="font-bold mb-3">{t('adminRewards.newReward')}</h3>
                 <div className="space-y-3">
                   <input
                     type="text"
-                    placeholder="Reward Name"
+                    placeholder={t('adminRewards.rewardName')}
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     className="w-full px-3 py-2 border rounded-lg"
                   />
                   <textarea
-                    placeholder="Description"
+                    placeholder={t('adminRewards.description')}
                     value={formData.description}
                     onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                     className="w-full px-3 py-2 border rounded-lg"
@@ -205,7 +207,7 @@ export default function RewardsManagementPage() {
                   <div className="grid grid-cols-2 gap-3">
                     <input
                       type="number"
-                      placeholder="Points Cost"
+                      placeholder={t('adminRewards.pointsCost')}
                       value={formData.points_cost}
                       onChange={(e) => setFormData({ ...formData, points_cost: e.target.value })}
                       className="px-3 py-2 border rounded-lg"
@@ -215,24 +217,24 @@ export default function RewardsManagementPage() {
                       onChange={(e) => setFormData({ ...formData, reward_type: e.target.value })}
                       className="px-3 py-2 border rounded-lg"
                     >
-                      <option value="discount">Discount</option>
-                      <option value="free_shipping">Free Shipping</option>
-                      <option value="product">Product</option>
-                      <option value="voucher">Voucher</option>
+                      <option value="discount">{t('adminRewards.discount')}</option>
+                      <option value="free_shipping">{t('adminRewards.freeShipping')}</option>
+                      <option value="product">{t('adminRewards.productReward')}</option>
+                      <option value="voucher">{t('adminRewards.voucher')}</option>
                     </select>
                   </div>
                   <div className="grid grid-cols-2 gap-3">
                     <input
                       type="number"
                       step="0.01"
-                      placeholder="Reward Value"
+                      placeholder={t('adminRewards.rewardValue')}
                       value={formData.reward_value}
                       onChange={(e) => setFormData({ ...formData, reward_value: e.target.value })}
                       className="px-3 py-2 border rounded-lg"
                     />
                     <input
                       type="number"
-                      placeholder="Stock Qty (optional)"
+                      placeholder={t('adminRewards.stockQty')}
                       value={formData.stock_quantity}
                       onChange={(e) => setFormData({ ...formData, stock_quantity: e.target.value })}
                       className="px-3 py-2 border rounded-lg"
@@ -240,7 +242,7 @@ export default function RewardsManagementPage() {
                   </div>
                   <input
                     type="text"
-                    placeholder="Image URL (optional)"
+                    placeholder={t('adminRewards.imageUrl')}
                     value={formData.image_url}
                     onChange={(e) => setFormData({ ...formData, image_url: e.target.value })}
                     className="w-full px-3 py-2 border rounded-lg"
@@ -253,20 +255,20 @@ export default function RewardsManagementPage() {
                       onChange={(e) => setFormData({ ...formData, active: e.target.checked })}
                       className="w-4 h-4"
                     />
-                    <label htmlFor="active" className="text-sm">Active</label>
+                    <label htmlFor="active" className="text-sm">{t('adminRewards.active')}</label>
                   </div>
                   <div className="flex gap-2">
                     <button
                       onClick={handleAddReward}
                       className="flex-1 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700"
                     >
-                      Add Reward
+                      {t('adminRewards.addReward')}
                     </button>
                     <button
                       onClick={() => setShowAddReward(false)}
                       className="px-4 py-2 bg-gray-300 rounded-lg hover:bg-gray-400"
                     >
-                      Cancel
+                      {t('adminRewards.cancel')}
                     </button>
                   </div>
                 </div>
@@ -274,7 +276,7 @@ export default function RewardsManagementPage() {
             )}
 
             {loading ? (
-              <div className="text-center py-8">Loading...</div>
+              <div className="text-center py-8">{t('adminRewards.loading')}</div>
             ) : (
               <div className="space-y-3">
                 {rewards.map((reward) => (
@@ -323,14 +325,14 @@ export default function RewardsManagementPage() {
                             className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700"
                           >
                             <Save className="w-4 h-4" />
-                            Save
+                            {t('adminRewards.save')}
                           </button>
                           <button
                             onClick={() => setEditingReward(null)}
                             className="flex items-center gap-2 bg-gray-300 px-4 py-2 rounded-lg hover:bg-gray-400"
                           >
                             <X className="w-4 h-4" />
-                            Cancel
+                            {t('adminRewards.cancel')}
                           </button>
                         </div>
                       </div>
@@ -358,23 +360,23 @@ export default function RewardsManagementPage() {
                         </div>
                         <div className="flex items-center justify-between text-sm">
                           <span className="font-bold text-blue-600">
-                            {reward.points_cost} points
+                            {reward.points_cost} {t('adminRewards.points')}
                           </span>
                           <div className="flex items-center gap-2">
                             <span className={`px-2 py-1 rounded ${reward.active ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'}`}>
-                              {reward.active ? 'Active' : 'Inactive'}
+                              {reward.active ? t('adminRewards.active') : t('adminRewards.inactive')}
                             </span>
                             <button
                               onClick={() => handleUpdateReward(reward.id, { active: !reward.active })}
                               className="text-blue-600 hover:underline text-xs"
                             >
-                              Toggle
+                              {t('adminRewards.toggle')}
                             </button>
                           </div>
                         </div>
                         {reward.stock_quantity !== null && (
                           <p className="text-xs text-gray-500 mt-1">
-                            Stock: {reward.stock_quantity}
+                            {t('adminRewards.stock')}: {reward.stock_quantity}
                           </p>
                         )}
                       </>
@@ -388,7 +390,7 @@ export default function RewardsManagementPage() {
 
         <div>
           <div className="bg-white rounded-lg shadow-md p-6">
-            <h2 className="text-2xl font-bold mb-6">Membership Tiers</h2>
+            <h2 className="text-2xl font-bold mb-6">{t('adminRewards.membershipTiers')}</h2>
             <div className="space-y-4">
               {tiers.map((tier) => (
                 <div
@@ -405,7 +407,7 @@ export default function RewardsManagementPage() {
                       />
                       <div className="grid grid-cols-2 gap-3">
                         <div>
-                          <label className="text-xs text-gray-600">Min Points</label>
+                          <label className="text-xs text-gray-600">{t('adminRewards.minPoints')}</label>
                           <input
                             type="number"
                             defaultValue={tier.min_points}
@@ -414,7 +416,7 @@ export default function RewardsManagementPage() {
                           />
                         </div>
                         <div>
-                          <label className="text-xs text-gray-600">Points Multiplier</label>
+                          <label className="text-xs text-gray-600">{t('adminRewards.pointsMultiplier')}</label>
                           <input
                             type="number"
                             step="0.01"
@@ -425,7 +427,7 @@ export default function RewardsManagementPage() {
                         </div>
                       </div>
                       <div>
-                        <label className="text-xs text-gray-600">Discount %</label>
+                        <label className="text-xs text-gray-600">{t('adminRewards.discountPercent')}</label>
                         <input
                           type="number"
                           step="0.01"
@@ -446,14 +448,14 @@ export default function RewardsManagementPage() {
                           className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700"
                         >
                           <Save className="w-4 h-4" />
-                          Save
+                          {t('adminRewards.save')}
                         </button>
                         <button
                           onClick={() => setEditingTier(null)}
                           className="flex items-center gap-2 bg-gray-300 px-4 py-2 rounded-lg hover:bg-gray-400"
                         >
                           <X className="w-4 h-4" />
-                          Cancel
+                          {t('adminRewards.cancel')}
                         </button>
                       </div>
                     </div>
@@ -470,15 +472,15 @@ export default function RewardsManagementPage() {
                       </div>
                       <div className="space-y-2 text-sm">
                         <p>
-                          <span className="text-gray-600">Required Points:</span>{' '}
+                          <span className="text-gray-600">{t('adminRewards.requiredPoints')}</span>{' '}
                           <span className="font-bold">{tier.min_points.toLocaleString()}</span>
                         </p>
                         <p>
-                          <span className="text-gray-600">Points Multiplier:</span>{' '}
+                          <span className="text-gray-600">{t('adminRewards.pointsMultiplier')}:</span>{' '}
                           <span className="font-bold">{tier.points_multiplier}x</span>
                         </p>
                         <p>
-                          <span className="text-gray-600">Discount:</span>{' '}
+                          <span className="text-gray-600">{t('adminRewards.discountPercent')}:</span>{' '}
                           <span className="font-bold">{tier.discount_percentage}%</span>
                         </p>
                       </div>

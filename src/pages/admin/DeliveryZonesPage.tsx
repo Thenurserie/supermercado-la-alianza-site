@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '../../lib/supabase';
 import AdminLayout from '../../components/admin/AdminLayout';
 import { MapPin, Plus, Edit2, Trash2, Save, X } from 'lucide-react';
@@ -13,6 +14,7 @@ interface DeliveryZone {
 }
 
 export default function DeliveryZonesPage() {
+  const { t } = useTranslation();
   const [zones, setZones] = useState<DeliveryZone[]>([]);
   const [loading, setLoading] = useState(true);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -81,7 +83,7 @@ export default function DeliveryZonesPage() {
   }
 
   async function deleteZone(id: string) {
-    if (confirm('Are you sure you want to delete this delivery zone?')) {
+    if (confirm(t('adminDeliveryZones.confirmDelete'))) {
       const { error } = await supabase.from('delivery_zones').delete().eq('id', id);
 
       if (!error) {
@@ -112,7 +114,7 @@ export default function DeliveryZonesPage() {
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
             <MapPin className="h-8 w-8 text-red-600" />
-            <h1 className="text-3xl font-bold text-gray-900">Delivery Zones</h1>
+            <h1 className="text-3xl font-bold text-gray-900">{t('adminDeliveryZones.title')}</h1>
           </div>
           <button
             onClick={() => {
@@ -123,21 +125,21 @@ export default function DeliveryZonesPage() {
             className="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg font-semibold transition"
           >
             <Plus className="h-5 w-5" />
-            Add Zone
+            {t('adminDeliveryZones.addZone')}
           </button>
         </div>
-        <p className="text-gray-600">Manage delivery zones and fees</p>
+        <p className="text-gray-600">{t('adminDeliveryZones.subtitle')}</p>
       </div>
 
       {(showAddForm || editingId) && (
         <div className="bg-white border border-gray-200 rounded-lg p-6 mb-6">
           <h2 className="text-xl font-bold text-gray-900 mb-4">
-            {editingId ? 'Edit Delivery Zone' : 'Add New Delivery Zone'}
+            {editingId ? t('adminDeliveryZones.editZone') : t('adminDeliveryZones.addNewZone')}
           </h2>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Zone Name</label>
+                <label className="block text-sm font-medium text-gray-700 mb-2">{t('adminDeliveryZones.zoneName')}</label>
                 <input
                   type="text"
                   required
@@ -149,7 +151,7 @@ export default function DeliveryZonesPage() {
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Zip Codes (comma-separated)
+                  {t('adminDeliveryZones.zipCodes')}
                 </label>
                 <input
                   type="text"
@@ -162,7 +164,7 @@ export default function DeliveryZonesPage() {
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Delivery Fee ($)
+                  {t('adminDeliveryZones.deliveryFee')}
                 </label>
                 <input
                   type="number"
@@ -175,7 +177,7 @@ export default function DeliveryZonesPage() {
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Minimum Order Amount ($)
+                  {t('adminDeliveryZones.minOrderAmount')}
                 </label>
                 <input
                   type="number"
@@ -196,7 +198,7 @@ export default function DeliveryZonesPage() {
                 className="w-4 h-4 text-red-600 border-gray-300 rounded focus:ring-red-500"
               />
               <label htmlFor="is_active" className="text-sm font-medium text-gray-700">
-                Active
+                {t('adminDeliveryZones.active')}
               </label>
             </div>
             <div className="flex gap-3">
@@ -205,7 +207,7 @@ export default function DeliveryZonesPage() {
                 className="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg font-semibold transition"
               >
                 <Save className="h-4 w-4" />
-                {editingId ? 'Update' : 'Create'}
+                {editingId ? t('adminDeliveryZones.update') : t('adminDeliveryZones.create')}
               </button>
               <button
                 type="button"
@@ -213,7 +215,7 @@ export default function DeliveryZonesPage() {
                 className="flex items-center gap-2 border border-gray-300 hover:bg-gray-50 text-gray-700 px-6 py-2 rounded-lg font-semibold transition"
               >
                 <X className="h-4 w-4" />
-                Cancel
+                {t('adminDeliveryZones.cancel')}
               </button>
             </div>
           </form>
@@ -223,12 +225,12 @@ export default function DeliveryZonesPage() {
       {loading ? (
         <div className="text-center py-12">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-red-600 mx-auto"></div>
-          <p className="mt-4 text-gray-600">Loading zones...</p>
+          <p className="mt-4 text-gray-600">{t('adminDeliveryZones.loadingZones')}</p>
         </div>
       ) : zones.length === 0 ? (
         <div className="text-center py-12 bg-white border border-gray-200 rounded-lg">
           <MapPin className="h-16 w-16 text-gray-400 mx-auto mb-4" />
-          <p className="text-gray-600">No delivery zones configured</p>
+          <p className="text-gray-600">{t('adminDeliveryZones.noZones')}</p>
         </div>
       ) : (
         <div className="grid gap-4">
@@ -245,23 +247,23 @@ export default function DeliveryZonesPage() {
                     <h3 className="text-xl font-bold text-gray-900">{zone.name}</h3>
                     {zone.is_active ? (
                       <span className="px-2 py-1 bg-green-100 text-green-800 text-xs font-semibold rounded-full">
-                        Active
+                        {t('adminDeliveryZones.active')}
                       </span>
                     ) : (
                       <span className="px-2 py-1 bg-gray-100 text-gray-800 text-xs font-semibold rounded-full">
-                        Inactive
+                        {t('adminDeliveryZones.inactive')}
                       </span>
                     )}
                   </div>
                   <div className="space-y-2 text-gray-600">
                     <p>
-                      <strong>Zip Codes:</strong> {zone.zip_codes.join(', ')}
+                      <strong>{t('adminDeliveryZones.zipCodesLabel')}</strong> {zone.zip_codes.join(', ')}
                     </p>
                     <p>
-                      <strong>Delivery Fee:</strong> ${zone.delivery_fee.toFixed(2)}
+                      <strong>{t('adminDeliveryZones.deliveryFeeLabel')}</strong> ${zone.delivery_fee.toFixed(2)}
                     </p>
                     <p>
-                      <strong>Minimum Order:</strong> ${zone.min_order_amount.toFixed(2)}
+                      <strong>{t('adminDeliveryZones.minimumOrder')}</strong> ${zone.min_order_amount.toFixed(2)}
                     </p>
                   </div>
                 </div>

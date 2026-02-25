@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '../../lib/supabase';
 import AdminLayout from '../../components/admin/AdminLayout';
 import { Tag, Plus, Edit2, Trash2, Save, X } from 'lucide-react';
@@ -18,6 +19,7 @@ interface Coupon {
 }
 
 export default function CouponsPage() {
+  const { t } = useTranslation();
   const [coupons, setCoupons] = useState<Coupon[]>([]);
   const [loading, setLoading] = useState(true);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -98,7 +100,7 @@ export default function CouponsPage() {
   }
 
   async function deleteCoupon(id: string) {
-    if (confirm('Are you sure you want to delete this coupon?')) {
+    if (confirm(t('adminCoupons.confirmDelete'))) {
       const { error } = await supabase.from('coupons').delete().eq('id', id);
 
       if (!error) {
@@ -133,7 +135,7 @@ export default function CouponsPage() {
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
             <Tag className="h-8 w-8 text-red-600" />
-            <h1 className="text-3xl font-bold text-gray-900">Coupons</h1>
+            <h1 className="text-3xl font-bold text-gray-900">{t('adminCoupons.title')}</h1>
           </div>
           <button
             onClick={() => {
@@ -144,22 +146,22 @@ export default function CouponsPage() {
             className="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg font-semibold transition"
           >
             <Plus className="h-5 w-5" />
-            Add Coupon
+            {t('adminCoupons.addCoupon')}
           </button>
         </div>
-        <p className="text-gray-600">Manage discount coupons and promotions</p>
+        <p className="text-gray-600">{t('adminCoupons.subtitle')}</p>
       </div>
 
       {(showAddForm || editingId) && (
         <div className="bg-white border border-gray-200 rounded-lg p-6 mb-6">
           <h2 className="text-xl font-bold text-gray-900 mb-4">
-            {editingId ? 'Edit Coupon' : 'Create New Coupon'}
+            {editingId ? t('adminCoupons.editCoupon') : t('adminCoupons.createNewCoupon')}
           </h2>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Coupon Code
+                  {t('adminCoupons.couponCode')}
                 </label>
                 <input
                   type="text"
@@ -174,7 +176,7 @@ export default function CouponsPage() {
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Discount Type
+                  {t('adminCoupons.discountType')}
                 </label>
                 <select
                   value={formData.discount_type}
@@ -186,13 +188,13 @@ export default function CouponsPage() {
                   }
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
                 >
-                  <option value="percentage">Percentage</option>
-                  <option value="fixed">Fixed Amount</option>
+                  <option value="percentage">{t('adminCoupons.percentage')}</option>
+                  <option value="fixed">{t('adminCoupons.fixedAmount')}</option>
                 </select>
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Discount Value {formData.discount_type === 'percentage' ? '(%)' : '($)'}
+                  {t('adminCoupons.discountValue')} {formData.discount_type === 'percentage' ? '(%)' : '($)'}
                 </label>
                 <input
                   type="number"
@@ -205,7 +207,7 @@ export default function CouponsPage() {
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Minimum Purchase ($)
+                  {t('adminCoupons.minPurchase')}
                 </label>
                 <input
                   type="number"
@@ -219,7 +221,7 @@ export default function CouponsPage() {
               {formData.discount_type === 'percentage' && (
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Max Discount ($) - Optional
+                    {t('adminCoupons.maxDiscount')}
                   </label>
                   <input
                     type="number"
@@ -232,18 +234,18 @@ export default function CouponsPage() {
               )}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Usage Limit - Optional
+                  {t('adminCoupons.usageLimit')}
                 </label>
                 <input
                   type="number"
                   value={formData.usage_limit}
                   onChange={(e) => setFormData({ ...formData, usage_limit: e.target.value })}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
-                  placeholder="Unlimited"
+                  placeholder={t('adminCoupons.unlimited')}
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Valid From</label>
+                <label className="block text-sm font-medium text-gray-700 mb-2">{t('adminCoupons.validFrom')}</label>
                 <input
                   type="date"
                   required
@@ -253,7 +255,7 @@ export default function CouponsPage() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Valid Until</label>
+                <label className="block text-sm font-medium text-gray-700 mb-2">{t('adminCoupons.validUntil')}</label>
                 <input
                   type="date"
                   required
@@ -272,7 +274,7 @@ export default function CouponsPage() {
                 className="w-4 h-4 text-red-600 border-gray-300 rounded focus:ring-red-500"
               />
               <label htmlFor="is_active" className="text-sm font-medium text-gray-700">
-                Active
+                {t('adminCoupons.active')}
               </label>
             </div>
             <div className="flex gap-3">
@@ -281,7 +283,7 @@ export default function CouponsPage() {
                 className="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg font-semibold transition"
               >
                 <Save className="h-4 w-4" />
-                {editingId ? 'Update' : 'Create'}
+                {editingId ? t('adminCoupons.update') : t('adminCoupons.create')}
               </button>
               <button
                 type="button"
@@ -289,7 +291,7 @@ export default function CouponsPage() {
                 className="flex items-center gap-2 border border-gray-300 hover:bg-gray-50 text-gray-700 px-6 py-2 rounded-lg font-semibold transition"
               >
                 <X className="h-4 w-4" />
-                Cancel
+                {t('adminCoupons.cancel')}
               </button>
             </div>
           </form>
@@ -299,12 +301,12 @@ export default function CouponsPage() {
       {loading ? (
         <div className="text-center py-12">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-red-600 mx-auto"></div>
-          <p className="mt-4 text-gray-600">Loading coupons...</p>
+          <p className="mt-4 text-gray-600">{t('adminCoupons.loadingCoupons')}</p>
         </div>
       ) : coupons.length === 0 ? (
         <div className="text-center py-12 bg-white border border-gray-200 rounded-lg">
           <Tag className="h-16 w-16 text-gray-400 mx-auto mb-4" />
-          <p className="text-gray-600">No coupons created</p>
+          <p className="text-gray-600">{t('adminCoupons.noCoupons')}</p>
         </div>
       ) : (
         <div className="grid gap-4">
@@ -321,31 +323,31 @@ export default function CouponsPage() {
                     <h3 className="text-2xl font-bold text-gray-900 font-mono">{coupon.code}</h3>
                     {coupon.is_active ? (
                       <span className="px-2 py-1 bg-green-100 text-green-800 text-xs font-semibold rounded-full">
-                        Active
+                        {t('adminCoupons.active')}
                       </span>
                     ) : (
                       <span className="px-2 py-1 bg-gray-100 text-gray-800 text-xs font-semibold rounded-full">
-                        Inactive
+                        {t('adminCoupons.inactive')}
                       </span>
                     )}
                   </div>
                   <div className="grid grid-cols-2 gap-4 text-sm text-gray-600">
                     <div>
-                      <strong>Discount:</strong>{' '}
+                      <strong>{t('adminCoupons.discount')}</strong>{' '}
                       {coupon.discount_type === 'percentage'
                         ? `${coupon.discount_value}%`
                         : `$${coupon.discount_value.toFixed(2)}`}
                       {coupon.max_discount && ` (max $${coupon.max_discount.toFixed(2)})`}
                     </div>
                     <div>
-                      <strong>Min Purchase:</strong> ${coupon.min_purchase.toFixed(2)}
+                      <strong>{t('adminCoupons.minPurchaseLabel')}</strong> ${coupon.min_purchase.toFixed(2)}
                     </div>
                     <div>
-                      <strong>Usage:</strong> {coupon.usage_count}
-                      {coupon.usage_limit ? ` / ${coupon.usage_limit}` : ' / Unlimited'}
+                      <strong>{t('adminCoupons.usage')}</strong> {coupon.usage_count}
+                      {coupon.usage_limit ? ` / ${coupon.usage_limit}` : ` / ${t('adminCoupons.unlimited')}`}
                     </div>
                     <div>
-                      <strong>Valid:</strong> {new Date(coupon.valid_from).toLocaleDateString()} -{' '}
+                      <strong>{t('adminCoupons.valid')}</strong> {new Date(coupon.valid_from).toLocaleDateString()} -{' '}
                       {new Date(coupon.valid_until).toLocaleDateString()}
                     </div>
                   </div>

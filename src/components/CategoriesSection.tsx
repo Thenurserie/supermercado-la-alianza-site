@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { supabase, Category } from '../lib/supabase';
 import { ArrowRight } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 export default function CategoriesSection() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
+  const { t } = useTranslation();
 
   useEffect(() => {
     async function fetchCategories() {
@@ -29,8 +31,8 @@ export default function CategoriesSection() {
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-gray-900">Shop by Category</h2>
-            <p className="mt-4 text-xl text-gray-600">Explore our wide selection of authentic products</p>
+            <h2 className="text-4xl font-bold text-gray-900">{t('categories.title')}</h2>
+            <p className="mt-4 text-xl text-gray-600">{t('categories.subtitle')}</p>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
             {[...Array(6)].map((_, i) => (
@@ -49,8 +51,8 @@ export default function CategoriesSection() {
     <section id="categories" className="py-16 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold text-gray-900">Shop by Category</h2>
-          <p className="mt-4 text-xl text-gray-600">Explore our wide selection of authentic products</p>
+          <h2 className="text-4xl font-bold text-gray-900">{t('categories.title')}</h2>
+          <p className="mt-4 text-xl text-gray-600">{t('categories.subtitle')}</p>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">

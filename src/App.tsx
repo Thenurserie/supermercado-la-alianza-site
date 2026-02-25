@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import { AdminAuthProvider } from './contexts/AdminAuthContext';
@@ -30,6 +31,7 @@ import AdminLoginPage from './pages/admin/AdminLoginPage';
 
 function App() {
   return (
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><div className="animate-spin rounded-full h-12 w-12 border-b-2 border-red-600"></div></div>}>
     <BrowserRouter>
       <Routes>
         <Route path="/admin/*" element={
@@ -73,6 +75,7 @@ function App() {
         } />
       </Routes>
     </BrowserRouter>
+    </Suspense>
   );
 }
 

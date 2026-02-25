@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { supabase, Product, Category } from '../../lib/supabase';
 import AdminLayout from '../../components/admin/AdminLayout';
 import { Plus, Edit, Trash2, Search, X } from 'lucide-react';
 
 export default function ProductsPage() {
+  const { t } = useTranslation();
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
@@ -73,7 +75,7 @@ export default function ProductsPage() {
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm('Are you sure you want to delete this product?')) return;
+    if (!confirm(t('adminProducts.confirmDelete'))) return;
 
     const { error } = await supabase.from('products').delete().eq('id', id);
 
@@ -139,8 +141,8 @@ export default function ProductsPage() {
       <div className="mb-8">
         <div className="flex justify-between items-center">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">Products</h1>
-            <p className="text-gray-600 mt-2">Manage your product catalog</p>
+            <h1 className="text-3xl font-bold text-gray-900">{t('adminProducts.title')}</h1>
+            <p className="text-gray-600 mt-2">{t('adminProducts.subtitle')}</p>
           </div>
           <button
             onClick={() => {
@@ -151,7 +153,7 @@ export default function ProductsPage() {
             className="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg font-semibold transition"
           >
             <Plus className="h-5 w-5" />
-            Add Product
+            {t('adminProducts.addProduct')}
           </button>
         </div>
       </div>
@@ -161,7 +163,7 @@ export default function ProductsPage() {
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
           <input
             type="text"
-            placeholder="Search products..."
+            placeholder={t('adminProducts.searchPlaceholder')}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-600"
@@ -171,7 +173,7 @@ export default function ProductsPage() {
 
       {loading ? (
         <div className="text-center py-12">
-          <p className="text-gray-600">Loading products...</p>
+          <p className="text-gray-600">{t('adminProducts.loading')}</p>
         </div>
       ) : (
         <div className="bg-white rounded-lg shadow overflow-hidden">
@@ -180,19 +182,19 @@ export default function ProductsPage() {
               <thead className="bg-gray-50">
                 <tr>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Product
+                    {t('adminProducts.tableProduct')}
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Price
+                    {t('adminProducts.tablePrice')}
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Stock
+                    {t('adminProducts.tableStock')}
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Status
+                    {t('adminProducts.tableStatus')}
                   </th>
                   <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Actions
+                    {t('adminProducts.tableActions')}
                   </th>
                 </tr>
               </thead>
@@ -230,19 +232,19 @@ export default function ProductsPage() {
                             : 'bg-red-100 text-red-800'
                         }`}
                       >
-                        {product.stock_quantity} units
+                        {product.stock_quantity} {t('adminProducts.units')}
                       </span>
                     </td>
                     <td className="px-6 py-4">
                       <div className="flex flex-col gap-1">
                         {product.is_best_seller && (
                           <span className="px-2 py-1 bg-red-100 text-red-800 rounded text-xs font-medium w-fit">
-                            Best Seller
+                            {t('adminProducts.bestSeller')}
                           </span>
                         )}
                         {product.is_new_arrival && (
                           <span className="px-2 py-1 bg-amber-100 text-amber-800 rounded text-xs font-medium w-fit">
-                            New Arrival
+                            {t('adminProducts.newArrival')}
                           </span>
                         )}
                       </div>
@@ -276,7 +278,7 @@ export default function ProductsPage() {
           <div className="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6">
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-2xl font-bold text-gray-900">
-                {editingProduct ? 'Edit Product' : 'Add New Product'}
+                {editingProduct ? t('adminProducts.editProduct') : t('adminProducts.addNewProduct')}
               </h2>
               <button
                 onClick={() => {
@@ -293,7 +295,7 @@ export default function ProductsPage() {
               <div className="grid grid-cols-2 gap-4">
                 <div className="col-span-2">
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Product Name
+                    {t('adminProducts.productName')}
                   </label>
                   <input
                     type="text"
@@ -306,7 +308,7 @@ export default function ProductsPage() {
 
                 <div className="col-span-2">
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Slug (URL-friendly name)
+                    {t('adminProducts.slug')}
                   </label>
                   <input
                     type="text"
@@ -319,7 +321,7 @@ export default function ProductsPage() {
 
                 <div className="col-span-2">
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Description
+                    {t('adminProducts.description')}
                   </label>
                   <textarea
                     value={formData.description}
@@ -331,7 +333,7 @@ export default function ProductsPage() {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Price ($)
+                    {t('adminProducts.price')}
                   </label>
                   <input
                     type="number"
@@ -345,7 +347,7 @@ export default function ProductsPage() {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Compare at Price ($)
+                    {t('adminProducts.compareAtPrice')}
                   </label>
                   <input
                     type="number"
@@ -358,7 +360,7 @@ export default function ProductsPage() {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Stock Quantity
+                    {t('adminProducts.stockQuantity')}
                   </label>
                   <input
                     type="number"
@@ -371,14 +373,14 @@ export default function ProductsPage() {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Category
+                    {t('adminProducts.category')}
                   </label>
                   <select
                     value={formData.category_id}
                     onChange={(e) => setFormData({ ...formData, category_id: e.target.value })}
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-600"
                   >
-                    <option value="">Select Category</option>
+                    <option value="">{t('adminProducts.selectCategory')}</option>
                     {categories.map((category) => (
                       <option key={category.id} value={category.id}>
                         {category.name}
@@ -389,7 +391,7 @@ export default function ProductsPage() {
 
                 <div className="col-span-2">
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Image URL
+                    {t('adminProducts.imageUrl')}
                   </label>
                   <input
                     type="url"
@@ -401,7 +403,7 @@ export default function ProductsPage() {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Rating (0-5)
+                    {t('adminProducts.rating')}
                   </label>
                   <input
                     type="number"
@@ -416,7 +418,7 @@ export default function ProductsPage() {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Review Count
+                    {t('adminProducts.reviewCount')}
                   </label>
                   <input
                     type="number"
@@ -434,7 +436,7 @@ export default function ProductsPage() {
                       onChange={(e) => setFormData({ ...formData, is_best_seller: e.target.checked })}
                       className="w-4 h-4 text-red-600 focus:ring-red-600 rounded"
                     />
-                    <span className="text-sm font-medium text-gray-700">Mark as Best Seller</span>
+                    <span className="text-sm font-medium text-gray-700">{t('adminProducts.markBestSeller')}</span>
                   </label>
 
                   <label className="flex items-center gap-2">
@@ -444,7 +446,7 @@ export default function ProductsPage() {
                       onChange={(e) => setFormData({ ...formData, is_new_arrival: e.target.checked })}
                       className="w-4 h-4 text-red-600 focus:ring-red-600 rounded"
                     />
-                    <span className="text-sm font-medium text-gray-700">Mark as New Arrival</span>
+                    <span className="text-sm font-medium text-gray-700">{t('adminProducts.markNewArrival')}</span>
                   </label>
                 </div>
               </div>
@@ -458,13 +460,13 @@ export default function ProductsPage() {
                   }}
                   className="px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition"
                 >
-                  Cancel
+                  {t('adminProducts.cancel')}
                 </button>
                 <button
                   type="submit"
                   className="px-6 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg font-semibold transition"
                 >
-                  {editingProduct ? 'Update Product' : 'Create Product'}
+                  {editingProduct ? t('adminProducts.updateProduct') : t('adminProducts.createProduct')}
                 </button>
               </div>
             </form>

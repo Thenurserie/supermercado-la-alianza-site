@@ -1,48 +1,50 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-
-const slides = [
-  {
-    id: 1,
-    title: 'Taste the Authentic Flavors of Mexico',
-    subtitle: 'Over 5,000+ Authentic Products',
-    description: 'From traditional spices to freshly made tortillas',
-    image: 'https://images.pexels.com/photos/2741448/pexels-photo-2741448.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    cta: 'Shop Now',
-    link: '/shop',
-  },
-  {
-    id: 2,
-    title: 'Fresh Tortillas Made Daily',
-    subtitle: 'Traditional & Handmade',
-    description: 'Experience the authentic taste of Mexico',
-    image: 'https://images.pexels.com/photos/5737485/pexels-photo-5737485.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    cta: 'Order Now',
-    link: '/shop',
-  },
-  {
-    id: 3,
-    title: 'Customer Favorites',
-    subtitle: 'Best Sellers',
-    description: 'Top-rated products loved by thousands',
-    image: 'https://images.pexels.com/photos/1640772/pexels-photo-1640772.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    cta: 'View Now',
-    link: '/#best-sellers',
-  },
-  {
-    id: 4,
-    title: 'Just Added',
-    subtitle: 'New Arrivals',
-    description: 'Fresh products straight from Mexico',
-    image: 'https://images.pexels.com/photos/4110008/pexels-photo-4110008.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    cta: 'View Now',
-    link: '/#new-arrivals',
-  },
-];
+import { useTranslation } from 'react-i18next';
 
 export default function HeroCarousel() {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const { t } = useTranslation();
+
+  const slides = [
+    {
+      id: 1,
+      title: t('hero.slide1Title'),
+      subtitle: t('hero.slide1Subtitle'),
+      description: t('hero.slide1Desc'),
+      image: 'https://images.pexels.com/photos/2741448/pexels-photo-2741448.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      cta: t('hero.slide1Cta'),
+      link: '/shop',
+    },
+    {
+      id: 2,
+      title: t('hero.slide2Title'),
+      subtitle: t('hero.slide2Subtitle'),
+      description: t('hero.slide2Desc'),
+      image: 'https://images.pexels.com/photos/5737485/pexels-photo-5737485.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      cta: t('hero.slide2Cta'),
+      link: '/shop',
+    },
+    {
+      id: 3,
+      title: t('hero.slide3Title'),
+      subtitle: t('hero.slide3Subtitle'),
+      description: t('hero.slide3Desc'),
+      image: 'https://images.pexels.com/photos/1640772/pexels-photo-1640772.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      cta: t('hero.slide3Cta'),
+      link: '/#best-sellers',
+    },
+    {
+      id: 4,
+      title: t('hero.slide4Title'),
+      subtitle: t('hero.slide4Subtitle'),
+      description: t('hero.slide4Desc'),
+      image: 'https://images.pexels.com/photos/4110008/pexels-photo-4110008.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      cta: t('hero.slide4Cta'),
+      link: '/#new-arrivals',
+    },
+  ];
 
   useEffect(() => {
     const interval = setInterval(() => {

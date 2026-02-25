@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '../../lib/supabase';
 import AdminLayout from '../../components/admin/AdminLayout';
-import { Package, Search, Filter, Eye, Check, X } from 'lucide-react';
+import { Package, Search, Filter, Eye } from 'lucide-react';
 
 interface Order {
   id: string;
@@ -15,6 +16,7 @@ interface Order {
 }
 
 export default function OrdersPage() {
+  const { t } = useTranslation();
   const [orders, setOrders] = useState<Order[]>([]);
   const [filteredOrders, setFilteredOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
@@ -95,9 +97,9 @@ export default function OrdersPage() {
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-4">
           <Package className="h-8 w-8 text-red-600" />
-          <h1 className="text-3xl font-bold text-gray-900">Orders Management</h1>
+          <h1 className="text-3xl font-bold text-gray-900">{t('adminOrders.title')}</h1>
         </div>
-        <p className="text-gray-600">View and manage customer orders</p>
+        <p className="text-gray-600">{t('adminOrders.subtitle')}</p>
       </div>
 
       <div className="bg-white border border-gray-200 rounded-lg p-6 mb-6">
@@ -106,7 +108,7 @@ export default function OrdersPage() {
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
             <input
               type="text"
-              placeholder="Search by order number, name, or email..."
+              placeholder={t('adminOrders.searchPlaceholder')}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
@@ -119,7 +121,7 @@ export default function OrdersPage() {
               onChange={(e) => setStatusFilter(e.target.value)}
               className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
             >
-              <option value="all">All Status</option>
+              <option value="all">{t('adminOrders.allStatus')}</option>
               {statusOptions.map((status) => (
                 <option key={status} value={status}>
                   {status.charAt(0).toUpperCase() + status.slice(1)}
@@ -133,12 +135,12 @@ export default function OrdersPage() {
       {loading ? (
         <div className="text-center py-12">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-red-600 mx-auto"></div>
-          <p className="mt-4 text-gray-600">Loading orders...</p>
+          <p className="mt-4 text-gray-600">{t('adminOrders.loadingOrders')}</p>
         </div>
       ) : filteredOrders.length === 0 ? (
         <div className="text-center py-12 bg-white border border-gray-200 rounded-lg">
           <Package className="h-16 w-16 text-gray-400 mx-auto mb-4" />
-          <p className="text-gray-600">No orders found</p>
+          <p className="text-gray-600">{t('adminOrders.noOrders')}</p>
         </div>
       ) : (
         <div className="bg-white border border-gray-200 rounded-lg overflow-hidden">
@@ -147,25 +149,25 @@ export default function OrdersPage() {
               <thead className="bg-gray-50 border-b border-gray-200">
                 <tr>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Order #
+                    {t('adminOrders.orderNumber')}
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Customer
+                    {t('adminOrders.customer')}
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Type
+                    {t('adminOrders.type')}
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Status
+                    {t('adminOrders.status')}
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Total
+                    {t('adminOrders.total')}
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Date
+                    {t('adminOrders.date')}
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Actions
+                    {t('adminOrders.actions')}
                   </th>
                 </tr>
               </thead>
@@ -219,7 +221,7 @@ export default function OrdersPage() {
                           target="_blank"
                           rel="noopener noreferrer"
                           className="p-2 text-blue-600 hover:bg-blue-50 rounded transition"
-                          title="View Order"
+                          title={t('adminOrders.viewOrder')}
                         >
                           <Eye className="h-4 w-4" />
                         </a>
@@ -235,23 +237,23 @@ export default function OrdersPage() {
 
       <div className="mt-6 grid grid-cols-1 md:grid-cols-4 gap-4">
         <div className="bg-white border border-gray-200 rounded-lg p-4">
-          <p className="text-sm text-gray-600 mb-1">Total Orders</p>
+          <p className="text-sm text-gray-600 mb-1">{t('adminOrders.totalOrders')}</p>
           <p className="text-2xl font-bold text-gray-900">{orders.length}</p>
         </div>
         <div className="bg-green-50 border border-green-200 rounded-lg p-4">
-          <p className="text-sm text-green-700 mb-1">Completed</p>
+          <p className="text-sm text-green-700 mb-1">{t('adminOrders.completed')}</p>
           <p className="text-2xl font-bold text-green-900">
             {orders.filter((o) => o.status === 'completed').length}
           </p>
         </div>
         <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-          <p className="text-sm text-blue-700 mb-1">In Progress</p>
+          <p className="text-sm text-blue-700 mb-1">{t('adminOrders.inProgress')}</p>
           <p className="text-2xl font-bold text-blue-900">
             {orders.filter((o) => ['confirmed', 'preparing', 'ready'].includes(o.status)).length}
           </p>
         </div>
         <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-          <p className="text-sm text-yellow-700 mb-1">Pending</p>
+          <p className="text-sm text-yellow-700 mb-1">{t('adminOrders.pending')}</p>
           <p className="text-2xl font-bold text-yellow-900">
             {orders.filter((o) => o.status === 'pending').length}
           </p>

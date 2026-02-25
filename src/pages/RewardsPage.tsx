@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Award, Gift, TrendingUp, History, Crown, Star } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
@@ -42,6 +43,7 @@ interface LoyaltyReward {
 }
 
 export default function RewardsPage() {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const [loyaltyData, setLoyaltyData] = useState<LoyaltyPoints | null>(null);
   const [tiers, setTiers] = useState<LoyaltyTier[]>([]);
@@ -154,7 +156,7 @@ export default function RewardsPage() {
     if (!user || !loyaltyData) return;
 
     if (loyaltyData.points_balance < reward.points_cost) {
-      alert('Not enough points to redeem this reward');
+      alert(t('rewards.notEnoughPoints'));
       return;
     }
 
@@ -185,12 +187,12 @@ export default function RewardsPage() {
 
       if (transactionError) throw transactionError;
 
-      alert(`Successfully redeemed ${reward.name}! Check your email for details.`);
+      alert(t('rewards.redeemSuccess', { name: reward.name }));
       loadLoyaltyData();
       loadTransactions();
     } catch (error) {
       console.error('Error redeeming reward:', error);
-      alert('Failed to redeem reward. Please try again.');
+      alert(t('rewards.redeemFailed'));
     } finally {
       setRedeeming(null);
     }
@@ -225,15 +227,15 @@ export default function RewardsPage() {
         <main className="min-h-screen bg-gray-50 py-12">
           <div className="max-w-4xl mx-auto px-4 text-center">
             <Award className="w-16 h-16 text-blue-600 mx-auto mb-4" />
-            <h1 className="text-3xl font-bold mb-4">Join Our Rewards Program</h1>
+            <h1 className="text-3xl font-bold mb-4">{t('rewards.joinTitle')}</h1>
             <p className="text-gray-600 mb-8">
-              Sign in to start earning points and unlock exclusive rewards
+              {t('rewards.joinDesc')}
             </p>
             <Link
               to="/login"
               className="inline-block bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors"
             >
-              Sign In
+              {t('rewards.signIn')}
             </Link>
           </div>
         </main>
@@ -247,7 +249,7 @@ export default function RewardsPage() {
       <>
         <Header />
         <main className="min-h-screen bg-gray-50 py-12">
-          <div className="text-center">Loading...</div>
+          <div className="text-center">{t('common.loading')}</div>
         </main>
         <Footer />
       </>
@@ -259,13 +261,13 @@ export default function RewardsPage() {
       <Header />
       <main className="min-h-screen bg-gray-50 py-12">
         <div className="max-w-7xl mx-auto px-4">
-          <h1 className="text-4xl font-bold mb-8">Rewards Program</h1>
+          <h1 className="text-4xl font-bold mb-8">{t('rewards.programTitle')}</h1>
 
           <div className="grid md:grid-cols-3 gap-6 mb-8">
             <div className="bg-white rounded-lg shadow-md p-6">
               <div className="flex items-center gap-3 mb-2">
                 <Gift className="w-6 h-6 text-blue-600" />
-                <h2 className="text-lg font-semibold">Available Points</h2>
+                <h2 className="text-lg font-semibold">{t('rewards.availablePoints')}</h2>
               </div>
               <p className="text-4xl font-bold text-blue-600">
                 {loyaltyData?.points_balance || 0}
@@ -275,7 +277,7 @@ export default function RewardsPage() {
             <div className="bg-white rounded-lg shadow-md p-6">
               <div className="flex items-center gap-3 mb-2">
                 <TrendingUp className="w-6 h-6 text-green-600" />
-                <h2 className="text-lg font-semibold">Lifetime Points</h2>
+                <h2 className="text-lg font-semibold">{t('rewards.lifetimePoints')}</h2>
               </div>
               <p className="text-4xl font-bold text-green-600">
                 {loyaltyData?.points_earned_lifetime || 0}
@@ -285,14 +287,14 @@ export default function RewardsPage() {
             <div className="bg-white rounded-lg shadow-md p-6">
               <div className="flex items-center gap-3 mb-2">
                 {currentTier && getTierIcon(currentTier.name)}
-                <h2 className="text-lg font-semibold">Current Tier</h2>
+                <h2 className="text-lg font-semibold">{t('rewards.currentTier')}</h2>
               </div>
               <p className="text-2xl font-bold capitalize">
                 {currentTier?.name || 'Bronze'}
               </p>
               {currentTier && currentTier.discount_percentage > 0 && (
                 <p className="text-sm text-gray-600 mt-1">
-                  {currentTier.discount_percentage}% discount on all orders
+                  {currentTier.discount_percentage}% {t('rewards.discountOnOrders')}
                 </p>
               )}
             </div>
@@ -300,7 +302,7 @@ export default function RewardsPage() {
 
           {nextTier && (
             <div className="bg-white rounded-lg shadow-md p-6 mb-8">
-              <h2 className="text-xl font-semibold mb-4">Progress to {nextTier.name}</h2>
+              <h2 className="text-xl font-semibold mb-4">{t('rewards.progressTo')} {nextTier.name}</h2>
               <div className="relative h-4 bg-gray-200 rounded-full overflow-hidden">
                 <div
                   className="absolute h-full bg-gradient-to-r from-blue-500 to-blue-600 transition-all duration-500"
@@ -308,8 +310,7 @@ export default function RewardsPage() {
                 />
               </div>
               <p className="text-sm text-gray-600 mt-2">
-                {nextTier.min_points - (loyaltyData?.points_earned_lifetime || 0)} more
-                points needed
+                {nextTier.min_points - (loyaltyData?.points_earned_lifetime || 0)} {t('rewards.morePointsNeeded')}
               </p>
             </div>
           )}
@@ -318,11 +319,11 @@ export default function RewardsPage() {
             <div className="bg-white rounded-lg shadow-md p-6">
               <div className="flex items-center gap-3 mb-6">
                 <History className="w-6 h-6 text-gray-700" />
-                <h2 className="text-2xl font-bold">Recent Activity</h2>
+                <h2 className="text-2xl font-bold">{t('rewards.recentActivity')}</h2>
               </div>
               <div className="space-y-4">
                 {transactions.length === 0 ? (
-                  <p className="text-gray-500">No transactions yet</p>
+                  <p className="text-gray-500">{t('rewards.noTransactions')}</p>
                 ) : (
                   transactions.map((transaction) => (
                     <div
@@ -350,7 +351,7 @@ export default function RewardsPage() {
             </div>
 
             <div className="bg-white rounded-lg shadow-md p-6">
-              <h2 className="text-2xl font-bold mb-6">Membership Tiers</h2>
+              <h2 className="text-2xl font-bold mb-6">{t('rewards.membershipTiers')}</h2>
               <div className="space-y-4">
                 {tiers.map((tier) => (
                   <div
@@ -368,21 +369,21 @@ export default function RewardsPage() {
                       </div>
                       {currentTier?.id === tier.id && (
                         <span className="text-sm bg-blue-600 text-white px-3 py-1 rounded-full">
-                          Current
+                          {t('rewards.current')}
                         </span>
                       )}
                     </div>
                     <p className="text-sm text-gray-600">
-                      Requires {tier.min_points.toLocaleString()} lifetime points
+                      {t('rewards.requires')} {tier.min_points.toLocaleString()} {t('rewards.lifetimePointsLabel')}
                     </p>
                     {tier.discount_percentage > 0 && (
                       <p className="text-sm text-green-600 font-medium mt-1">
-                        {tier.discount_percentage}% discount on all orders
+                        {tier.discount_percentage}% {t('rewards.discountOnOrders')}
                       </p>
                     )}
                     {tier.points_multiplier > 1 && (
                       <p className="text-sm text-blue-600 font-medium">
-                        {tier.points_multiplier}x points earning
+                        {tier.points_multiplier}x {t('rewards.pointsEarning')}
                       </p>
                     )}
                   </div>
@@ -392,7 +393,7 @@ export default function RewardsPage() {
           </div>
 
           <div className="bg-white rounded-lg shadow-md p-6">
-            <h2 className="text-2xl font-bold mb-6">Redeem Rewards</h2>
+            <h2 className="text-2xl font-bold mb-6">{t('rewards.redeemRewards')}</h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {rewards.map((reward) => (
                 <div key={reward.id} className="border rounded-lg p-4 hover:shadow-lg transition-shadow">
@@ -408,7 +409,7 @@ export default function RewardsPage() {
                   <div className="flex items-center justify-between">
                     <span className="text-2xl font-bold text-blue-600">
                       {reward.points_cost}
-                      <span className="text-sm text-gray-600 ml-1">points</span>
+                      <span className="text-sm text-gray-600 ml-1">{t('rewards.points')}</span>
                     </span>
                     <button
                       onClick={() => handleRedeem(reward)}
@@ -423,12 +424,12 @@ export default function RewardsPage() {
                           : 'bg-gray-300 text-gray-500 cursor-not-allowed'
                       }`}
                     >
-                      {redeeming === reward.id ? 'Redeeming...' : 'Redeem'}
+                      {redeeming === reward.id ? t('rewards.redeeming') : t('rewards.redeem')}
                     </button>
                   </div>
                   {reward.stock_quantity !== null && (
                     <p className="text-xs text-gray-500 mt-2">
-                      {reward.stock_quantity} remaining
+                      {reward.stock_quantity} {t('rewards.remaining')}
                     </p>
                   )}
                 </div>

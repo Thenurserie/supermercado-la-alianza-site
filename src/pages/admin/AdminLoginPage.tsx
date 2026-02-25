@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useAdminAuth } from '../../contexts/AdminAuthContext';
 import { Lock, Mail } from 'lucide-react';
 
 export default function AdminLoginPage() {
+  const { t } = useTranslation();
   const [isSignUp, setIsSignUp] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -22,7 +24,7 @@ export default function AdminLoginPage() {
     try {
       if (isSignUp) {
         await signUp(email, password);
-        setSuccess('Admin account created successfully! You can now sign in.');
+        setSuccess(t('adminLogin.accountCreated'));
         setEmail('');
         setPassword('');
         setIsSignUp(false);
@@ -45,15 +47,15 @@ export default function AdminLoginPage() {
             <img src="/image.png" alt="El Mercado Latino Logo" className="h-10 w-10 object-contain" />
           </div>
           <h1 className="text-3xl font-bold text-gray-900">
-            {isSignUp ? 'Create Admin Account' : 'Admin Login'}
+            {isSignUp ? t('adminLogin.createAdminAccount') : t('adminLogin.adminLogin')}
           </h1>
-          <p className="text-gray-600 mt-2">El Mercado Latino Admin Panel</p>
+          <p className="text-gray-600 mt-2">{t('adminLogin.subtitle')}</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
             <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-              Email Address
+              {t('adminLogin.emailAddress')}
             </label>
             <div className="relative">
               <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
@@ -71,7 +73,7 @@ export default function AdminLoginPage() {
 
           <div>
             <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
-              Password
+              {t('adminLogin.password')}
             </label>
             <div className="relative">
               <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
@@ -105,8 +107,8 @@ export default function AdminLoginPage() {
             className="w-full bg-red-600 hover:bg-red-700 disabled:bg-gray-400 text-white py-3 rounded-lg font-semibold transition"
           >
             {loading
-              ? (isSignUp ? 'Creating Account...' : 'Signing in...')
-              : (isSignUp ? 'Create Account' : 'Sign In')
+              ? (isSignUp ? t('adminLogin.creatingAccount') : t('adminLogin.signingIn'))
+              : (isSignUp ? t('adminLogin.createAccount') : t('adminLogin.signIn'))
             }
           </button>
         </form>
@@ -121,12 +123,12 @@ export default function AdminLoginPage() {
             className="text-gray-600 hover:text-red-600 text-sm font-medium mb-4 block w-full"
           >
             {isSignUp
-              ? 'Already have an account? Sign In'
-              : "Don't have an account? Sign Up"
+              ? t('adminLogin.alreadyHaveAccount')
+              : t('adminLogin.dontHaveAccount')
             }
           </button>
           <a href="/" className="text-red-600 hover:text-red-700 text-sm font-medium">
-            ← Back to Store
+            {t('adminLogin.backToStore')}
           </a>
         </div>
       </div>
