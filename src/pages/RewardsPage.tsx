@@ -113,7 +113,15 @@ export default function RewardsPage() {
           {user ? (
             <div className="bg-white rounded-xl shadow-md p-8 text-center">
               <Award className="w-12 h-12 text-orange-600 mx-auto mb-4" />
-              <h2 className="text-2xl font-bold mb-2">{t('rewards.welcomeMember')}</h2>
+              <h2 className="text-2xl font-bold mb-2">
+                {(user as any).firstName
+                  ? `${t('rewards.welcomeMember')}, ${(user as any).firstName} ${(user as any).lastName || ''}!`
+                  : `${t('rewards.welcomeMember')}!`
+                }
+              </h2>
+              {user.email && (
+                <p className="text-gray-500 text-sm mb-2">{user.email}</p>
+              )}
               <p className="text-gray-600 mb-2">{t('rewards.memberStatus')}</p>
               <div className="inline-flex items-center gap-2 bg-orange-50 text-orange-700 px-4 py-2 rounded-full font-semibold mb-4">
                 <Award className="w-5 h-5" />

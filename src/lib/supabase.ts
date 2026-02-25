@@ -136,15 +136,29 @@ const mockAdminUser = {
   role: 'admin',
 };
 
+// Track current mock session so sign-out actually clears state
+let mockSession: { user: any } | null = null;
+
 export const supabase = {
   from: (table: string) => createQueryBuilder(table),
   rpc: () => Promise.resolve({ data: null, error: null, count: 0 }),
   auth: {
-    getSession: () => Promise.resolve({ data: { session: null }, error: null }),
+    getSession: () => Promise.resolve({ data: { session: mockSession }, error: null }),
     onAuthStateChange: () => ({ data: { subscription: mockSubscription } }),
-    signInWithPassword: () => Promise.resolve({ data: { user: mockAdminUser, session: { user: mockAdminUser } }, error: null }),
-    signUp: () => Promise.resolve({ data: { user: mockAdminUser, session: { user: mockAdminUser } }, error: null }),
-    signOut: () => Promise.resolve({ error: null }),
+    signInWithPassword: ({ email }: { email: string }) => {
+      const user = { id: `member-${Date.now()}`, email };
+      mockSession = { user };
+      return Promise.resolve({ data: { user, session: { user } }, error: null });
+    },
+    signUp: ({ email }: { email: string }) => {
+      const user = { id: `member-${Date.now()}`, email };
+      mockSession = { user };
+      return Promise.resolve({ data: { user, session: { user } }, error: null });
+    },
+    signOut: () => {
+      mockSession = null;
+      return Promise.resolve({ error: null });
+    },
     admin: {
       getUserById: () => Promise.resolve({ data: { user: mockAdminUser }, error: null }),
     },

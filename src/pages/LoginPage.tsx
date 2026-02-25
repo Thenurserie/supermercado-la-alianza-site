@@ -30,7 +30,15 @@ export default function LoginPage() {
     setSuccess('');
 
     if (isSignUp) {
-      const { error: signUpError } = await signUp(email, password);
+      const { error: signUpError } = await signUp(email, password, {
+        firstName,
+        lastName,
+        phone,
+        address,
+        city,
+        state,
+        zipCode,
+      });
 
       if (signUpError) {
         setError(signUpError.message);

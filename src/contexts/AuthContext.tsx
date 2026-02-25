@@ -5,13 +5,30 @@ import { supabase } from '../lib/supabase';
 interface User {
   id: string;
   email?: string;
+  firstName?: string;
+  lastName?: string;
+  phone?: string;
+  address?: string;
+  city?: string;
+  state?: string;
+  zipCode?: string;
+}
+
+interface ProfileData {
+  firstName: string;
+  lastName: string;
+  phone: string;
+  address: string;
+  city: string;
+  state: string;
+  zipCode: string;
 }
 
 interface AuthContextType {
   user: User | null;
   loading: boolean;
   signIn: (email: string, password: string) => Promise<{ error: any }>;
-  signUp: (email: string, password: string) => Promise<{ error: any }>;
+  signUp: (email: string, password: string, profile: ProfileData) => Promise<{ error: any }>;
   signOut: () => Promise<void>;
 }
 
@@ -42,10 +59,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return { error };
   };
 
-  const signUp = async (email: string, password: string) => {
+  const signUp = async (email: string, password: string, profile: ProfileData) => {
     const { data, error } = await supabase.auth.signUp({ email, password });
     if (!error && data?.user) {
-      setUser(data.user);
+      setUser({ ...data.user, email, ...profile });
     }
     return { error };
   };
