@@ -254,17 +254,17 @@ export default function LoginPage() {
           </button>
         </form>
 
-        <div className="mt-6 text-center">
+        <div className="mt-6 text-center space-y-3">
           <a
             href={isSignUp ? '/login' : '/signup'}
-            className="text-gray-600 hover:text-red-600 text-sm font-medium mb-4 block w-full"
+            className="block w-full py-3 border-2 border-red-600 text-red-600 hover:bg-red-50 rounded-lg font-semibold transition"
           >
             {isSignUp
               ? t('login.alreadyHaveAccount')
               : t('login.dontHaveAccount')
             }
           </a>
-          <a href="/" className="text-red-600 hover:text-red-700 text-sm font-medium">
+          <a href="/" className="text-gray-500 hover:text-red-600 text-sm font-medium block">
             {t('login.backToStore')}
           </a>
         </div>

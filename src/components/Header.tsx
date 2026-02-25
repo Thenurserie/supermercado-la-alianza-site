@@ -69,9 +69,9 @@ export default function Header() {
                 </button>
               </>
             ) : (
-              <Link to="/login" className="flex items-center gap-2 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition font-medium">
+              <Link to="/signup" className="flex items-center gap-2 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition font-medium">
                 <User className="h-5 w-5" />
-                {t('header.signIn')}
+                {t('header.signUp')}
               </Link>
             )}
             <Link to="/cart" className="relative p-2 hover:bg-gray-100 rounded-lg transition">
@@ -129,7 +129,7 @@ export default function Header() {
                 </button>
               </>
             ) : (
-              <Link to="/login" className="block py-2 bg-red-600 text-white hover:bg-red-700 font-medium rounded-lg text-center">{t('header.signIn')}</Link>
+              <Link to="/signup" className="block py-2 bg-red-600 text-white hover:bg-red-700 font-medium rounded-lg text-center">{t('header.signUp')}</Link>
             )}
             <Link to="/cart" className="block py-2 text-gray-700 hover:text-red-600 font-medium flex items-center justify-between">
               <span>{t('header.cart')}</span>
