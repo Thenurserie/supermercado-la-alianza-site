@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { supabase, Category } from '../lib/supabase';
 import { ArrowRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { localName } from '../lib/i18nHelpers';
 
 export default function CategoriesSection() {
   const [categories, setCategories] = useState<Category[]>([]);
@@ -65,14 +66,14 @@ export default function CategoriesSection() {
               <div className="aspect-square overflow-hidden">
                 <img
                   src={category.image_url}
-                  alt={category.name}
+                  alt={localName(category)}
                   className="w-full h-full object-cover group-hover:scale-110 transition duration-500"
                 />
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent flex items-end">
                 <div className="p-4 w-full">
                   <h3 className="text-white font-bold text-lg text-center">
-                    {category.name}
+                    {localName(category)}
                   </h3>
                 </div>
               </div>

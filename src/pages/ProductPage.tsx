@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { supabase, Product } from '../lib/supabase';
+import { localName, localDesc } from '../lib/i18nHelpers';
 import { useCart } from '../contexts/CartContext';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
@@ -108,7 +109,7 @@ export default function ProductPage() {
           <ChevronRight className="h-4 w-4" />
           <Link to="/shop" className="hover:text-red-600">{t('product.shop')}</Link>
           <ChevronRight className="h-4 w-4" />
-          <span className="text-gray-900">{product.name}</span>
+          <span className="text-gray-900">{localName(product)}</span>
         </div>
 
         <div className="grid md:grid-cols-2 gap-12 mb-16">
@@ -116,7 +117,7 @@ export default function ProductPage() {
             <div className="relative bg-gray-100 rounded-2xl overflow-hidden aspect-square">
               <img
                 src={product.image_url}
-                alt={product.name}
+                alt={localName(product)}
                 className="w-full h-full object-cover"
               />
               {hasDiscount && (
@@ -139,7 +140,7 @@ export default function ProductPage() {
 
           <div>
             <h1 className="text-4xl font-bold text-gray-900 mb-4">
-              {product.name}
+              {localName(product)}
             </h1>
 
             <div className="flex items-center gap-4 mb-6">
@@ -188,7 +189,7 @@ export default function ProductPage() {
             <div className="bg-gray-50 rounded-lg p-6 mb-8">
               <h3 className="font-semibold text-gray-900 mb-3">{t('product.description')}</h3>
               <p className="text-gray-600 leading-relaxed">
-                {product.description || t('product.defaultDescription')}
+                {localDesc(product) || t('product.defaultDescription')}
               </p>
             </div>
 

@@ -81,47 +81,43 @@ export default function PromoBanner() {
   };
 
   return (
-    <section className={`py-10 bg-gradient-to-r ${config.bg_from} ${config.bg_to}`}>
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div className="flex items-center justify-center gap-3 mb-3">
-          <Tag className="h-8 w-8 text-yellow-300" />
-          <h2 className="text-3xl md:text-4xl font-extrabold text-white">
-            {headline}
-          </h2>
-        </div>
+    <section className={`py-4 bg-gradient-to-r ${config.bg_from} ${config.bg_to}`}>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6">
+          <div className="flex items-center gap-2">
+            <Tag className="h-5 w-5 text-yellow-300" />
+            <h2 className="text-lg md:text-xl font-extrabold text-white">
+              {headline}
+            </h2>
+          </div>
 
-        <p className="text-lg text-white/90 mb-5">
-          {subtitle}
-        </p>
+          <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm border border-dashed border-white/60 rounded-lg px-4 py-1.5">
+            <span className="text-base md:text-lg font-mono font-bold text-white tracking-wider">
+              {config.coupon_code}
+            </span>
+            <button
+              onClick={handleCopy}
+              className="bg-white/30 hover:bg-white/50 text-white p-1 rounded transition"
+              title={copied ? (isEs ? 'Copiado!' : 'Copied!') : (isEs ? 'Copiar código' : 'Copy code')}
+            >
+              {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+            </button>
+          </div>
 
-        <div className="inline-flex items-center gap-3 bg-white/20 backdrop-blur-sm border-2 border-dashed border-white/60 rounded-xl px-6 py-3 mb-6">
-          <span className="text-2xl md:text-3xl font-mono font-bold text-white tracking-wider">
-            {config.coupon_code}
-          </span>
-          <button
-            onClick={handleCopy}
-            className="bg-white/30 hover:bg-white/50 text-white p-2 rounded-lg transition"
-            title={copied ? (isEs ? 'Copiado!' : 'Copied!') : (isEs ? 'Copiar código' : 'Copy code')}
-          >
-            {copied ? <Check className="h-5 w-5" /> : <Copy className="h-5 w-5" />}
-          </button>
-        </div>
-
-        {copied && (
-          <p className="text-white font-semibold mb-4 animate-pulse">
-            {isEs ? 'Código copiado al portapapeles!' : 'Code copied to clipboard!'}
-          </p>
-        )}
-
-        <div>
           <Link
             to={config.cta_link}
-            className="inline-flex items-center gap-2 bg-white text-red-700 hover:bg-gray-100 px-8 py-3 rounded-full font-bold text-lg transition shadow-lg"
+            className="inline-flex items-center gap-2 bg-white text-red-700 hover:bg-gray-100 px-5 py-1.5 rounded-full font-bold text-sm transition shadow-md"
           >
-            <ShoppingBag className="h-5 w-5" />
+            <ShoppingBag className="h-4 w-4" />
             {ctaText}
           </Link>
         </div>
+
+        {copied && (
+          <p className="text-white font-semibold text-center text-sm mt-1 animate-pulse">
+            {isEs ? 'Código copiado al portapapeles!' : 'Code copied to clipboard!'}
+          </p>
+        )}
       </div>
     </section>
   );

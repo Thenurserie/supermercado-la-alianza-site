@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { supabase, Product, Category } from '../lib/supabase';
+import { localName, localDesc } from '../lib/i18nHelpers';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import ProductCard from '../components/ProductCard';
@@ -78,13 +79,13 @@ export default function CategoryPage() {
             <ChevronRight className="h-4 w-4" />
             <a href="/shop" className="hover:text-white">{t('category.shop')}</a>
             <ChevronRight className="h-4 w-4" />
-            <span className="text-white">{category.name}</span>
+            <span className="text-white">{localName(category)}</span>
           </div>
           <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            {category.name}
+            {localName(category)}
           </h1>
           <p className="text-xl text-white/90 max-w-2xl">
-            {category.description}
+            {localDesc(category)}
           </p>
         </div>
       </div>

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { supabase, Product, Category } from '../lib/supabase';
+import { localName } from '../lib/i18nHelpers';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import ProductCard from '../components/ProductCard';
@@ -92,7 +93,7 @@ export default function ShopPage() {
                           : 'text-gray-700 hover:bg-gray-50'
                       }`}
                     >
-                      <span>{category.name}</span>
+                      <span>{localName(category)}</span>
                       <span className="text-sm">({count})</span>
                     </Link>
                   );
@@ -119,7 +120,7 @@ export default function ShopPage() {
               <>
                 <div className="mb-8">
                   <h2 className="text-2xl font-bold text-gray-900 mb-2">
-                    {selectedCategoryData ? selectedCategoryData.name : t('shop.allProducts')}
+                    {selectedCategoryData ? localName(selectedCategoryData) : t('shop.allProducts')}
                   </h2>
                   <p className="text-gray-600">
                     {t('shop.showing')} {filteredProducts.length}{' '}

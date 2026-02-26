@@ -4,6 +4,7 @@ import { useCart } from '../contexts/CartContext';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { localName } from '../lib/i18nHelpers';
 
 interface ProductCardProps {
   product: Product;
@@ -30,7 +31,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       <div className="relative overflow-hidden aspect-square">
         <img
           src={product.image_url}
-          alt={product.name}
+          alt={localName(product)}
           className="w-full h-full object-cover group-hover:scale-110 transition duration-500"
         />
         {hasDiscount && (
@@ -57,7 +58,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 
       <div className="p-4">
         <h3 className="font-semibold text-gray-900 mb-2 line-clamp-2 h-12">
-          {product.name}
+          {localName(product)}
         </h3>
 
         <div className="flex items-center gap-1 mb-3">

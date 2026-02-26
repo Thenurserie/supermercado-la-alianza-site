@@ -6,8 +6,10 @@ import { categories, products } from './mockData';
 export interface Category {
   id: string;
   name: string;
+  name_es: string;
   slug: string;
   description: string;
+  description_es: string;
   image_url: string;
   display_order: number;
   featured: boolean;
@@ -18,8 +20,10 @@ export interface Product {
   id: string;
   category_id: string;
   name: string;
+  name_es: string;
   slug: string;
   description: string;
+  description_es: string;
   price: number;
   compare_at_price: number | null;
   image_url: string;

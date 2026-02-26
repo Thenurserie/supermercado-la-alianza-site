@@ -1,6 +1,7 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAdminAuth } from '../../contexts/AdminAuthContext';
 import { Store, Package, FolderTree, Mail, LogOut, Home, LayoutDashboard, ShoppingCart, MapPin, Tag, Award, Gift, Settings } from 'lucide-react';
+import LanguageToggle from '../LanguageToggle';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -86,6 +87,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             </div>
 
             <div className="flex items-center gap-4">
+              <LanguageToggle />
               <Link
                 to="/"
                 className="flex items-center gap-2 text-gray-700 hover:text-red-600 transition"
