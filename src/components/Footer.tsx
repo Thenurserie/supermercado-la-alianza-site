@@ -89,9 +89,9 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
             <p>{t('footer.copyright')}</p>
             <div className="flex gap-6">
-              <a href="#" className="hover:text-red-500 transition">{t('footer.privacyPolicy')}</a>
-              <a href="#" className="hover:text-red-500 transition">{t('footer.termsOfService')}</a>
-              <a href="#" className="hover:text-red-500 transition">{t('footer.accessibility')}</a>
+              <Link to="/privacy" className="hover:text-red-500 transition">{t('footer.privacyPolicy')}</Link>
+              <Link to="/terms" className="hover:text-red-500 transition">{t('footer.termsOfService')}</Link>
+              <Link to="/accessibility" className="hover:text-red-500 transition">{t('footer.accessibility')}</Link>
             </div>
           </div>
         </div>

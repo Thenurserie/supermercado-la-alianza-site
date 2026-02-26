@@ -18,6 +18,10 @@ import CheckoutPage from './pages/CheckoutPage';
 import OrderConfirmationPage from './pages/OrderConfirmationPage';
 import OrdersPage from './pages/OrdersPage';
 import RewardsPage from './pages/RewardsPage';
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
+import TermsOfServicePage from './pages/TermsOfServicePage';
+import AccessibilityPage from './pages/AccessibilityPage';
+import CookieConsent from './components/CookieConsent';
 import DashboardPage from './pages/admin/DashboardPage';
 import ProductsPage from './pages/admin/ProductsPage';
 import CategoriesPage from './pages/admin/CategoriesPage';
@@ -70,7 +74,11 @@ function App() {
                 <Route path="/order-confirmation/:orderId" element={<OrderConfirmationPage />} />
                 <Route path="/orders" element={<OrdersPage />} />
                 <Route path="/rewards" element={<RewardsPage />} />
+                <Route path="/privacy" element={<PrivacyPolicyPage />} />
+                <Route path="/terms" element={<TermsOfServicePage />} />
+                <Route path="/accessibility" element={<AccessibilityPage />} />
               </Routes>
+              <CookieConsent />
             </CartProvider>
           </AuthProvider>
         } />
