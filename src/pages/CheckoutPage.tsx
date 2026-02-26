@@ -6,7 +6,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { supabase } from '../lib/supabase';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
-import { Truck, Clock, Tag, Gift, CreditCard, MapPin, Calendar } from 'lucide-react';
+import { Truck, Clock, Tag, Gift, CreditCard, MapPin, Calendar, AlertTriangle } from 'lucide-react';
 
 interface DeliveryZone {
   id: string;
@@ -56,6 +56,9 @@ export default function CheckoutPage() {
   const [pointsToRedeem, setPointsToRedeem] = useState(0);
   const [loading, setLoading] = useState(false);
   const [couponError, setCouponError] = useState('');
+  const [ageConfirmed, setAgeConfirmed] = useState(false);
+
+  const hasAlcohol = cart.some((item) => item.is_alcohol);
 
   const [formData, setFormData] = useState({
     name: '',
@@ -67,6 +70,12 @@ export default function CheckoutPage() {
     zipCode: '',
     specialInstructions: '',
   });
+
+  useEffect(() => {
+    if (hasAlcohol) {
+      setOrderType('pickup');
+    }
+  }, [hasAlcohol]);
 
   useEffect(() => {
     fetchDeliveryZones();
@@ -364,18 +373,29 @@ export default function CheckoutPage() {
           <div className="lg:col-span-2 space-y-6">
             <div className="bg-white border border-gray-200 rounded-lg p-6">
               <h2 className="text-2xl font-bold text-gray-900 mb-6">{t('checkout.orderType')}</h2>
+              {hasAlcohol && (
+                <div className="bg-amber-50 border-2 border-amber-400 rounded-lg p-4 mb-4 flex items-start gap-3">
+                  <AlertTriangle className="h-5 w-5 text-amber-600 flex-shrink-0 mt-0.5" />
+                  <p className="text-sm text-amber-800 font-medium">
+                    {t('alcohol.checkoutPickupOnly')}
+                  </p>
+                </div>
+              )}
               <div className="grid grid-cols-2 gap-4">
                 <button
                   type="button"
-                  onClick={() => setOrderType('delivery')}
+                  onClick={() => !hasAlcohol && setOrderType('delivery')}
+                  disabled={hasAlcohol}
                   className={`p-6 border-2 rounded-lg transition ${
-                    orderType === 'delivery'
-                      ? 'border-red-600 bg-red-50'
-                      : 'border-gray-300 hover:border-gray-400'
+                    hasAlcohol
+                      ? 'border-gray-200 bg-gray-100 opacity-50 cursor-not-allowed'
+                      : orderType === 'delivery'
+                        ? 'border-red-600 bg-red-50'
+                        : 'border-gray-300 hover:border-gray-400'
                   }`}
                 >
-                  <Truck className="h-8 w-8 mx-auto mb-3 text-red-600" />
-                  <span className="font-semibold text-gray-900">{t('checkout.delivery')}</span>
+                  <Truck className={`h-8 w-8 mx-auto mb-3 ${hasAlcohol ? 'text-gray-400' : 'text-red-600'}`} />
+                  <span className={`font-semibold ${hasAlcohol ? 'text-gray-400' : 'text-gray-900'}`}>{t('checkout.delivery')}</span>
                 </button>
                 <button
                   type="button"
@@ -691,9 +711,25 @@ export default function CheckoutPage() {
                   )}
                 </div>
 
+                {hasAlcohol && (
+                  <div className="bg-amber-50 border border-amber-300 rounded-lg p-4 mt-4">
+                    <label className="flex items-start gap-3 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={ageConfirmed}
+                        onChange={(e) => setAgeConfirmed(e.target.checked)}
+                        className="mt-1 h-5 w-5 rounded border-amber-400 text-red-600 focus:ring-red-500"
+                      />
+                      <span className="text-sm text-amber-800 font-medium">
+                        {t('alcohol.ageConfirmation')}
+                      </span>
+                    </label>
+                  </div>
+                )}
+
                 <button
                   type="submit"
-                  disabled={loading}
+                  disabled={loading || (hasAlcohol && !ageConfirmed)}
                   className="w-full bg-red-600 hover:bg-red-700 text-white py-4 rounded-lg font-semibold transition mt-6 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <CreditCard className="h-5 w-5" />

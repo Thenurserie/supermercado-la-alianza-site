@@ -24,6 +24,7 @@ export default function TermsOfServicePage() {
     { num: 15, titleKey: 'terms.s15Title', contentKey: 'terms.s15Content' },
     { num: 16, titleKey: 'terms.s16Title', contentKey: 'terms.s16Content' },
     { num: 17, titleKey: 'terms.s17Title', contentKey: 'terms.s17Content' },
+    { num: 18, titleKey: 'terms.s18Title', contentKey: 'terms.s18Content' },
   ];
 
   return (

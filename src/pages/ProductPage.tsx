@@ -13,7 +13,8 @@ import {
   Truck,
   RotateCcw,
   Shield,
-  ArrowLeft
+  ArrowLeft,
+  AlertTriangle
 } from 'lucide-react';
 
 export default function ProductPage() {
@@ -190,6 +191,24 @@ export default function ProductPage() {
                 {product.description || t('product.defaultDescription')}
               </p>
             </div>
+
+            {product.is_alcohol && (
+              <div className="bg-amber-50 border-2 border-amber-400 rounded-lg p-5 mb-8">
+                <div className="flex items-start gap-3">
+                  <AlertTriangle className="h-6 w-6 text-amber-600 flex-shrink-0 mt-0.5" />
+                  <div>
+                    <h4 className="font-bold text-amber-800 text-lg mb-2">
+                      {t('alcohol.pickupOnlyTitle')}
+                    </h4>
+                    <ul className="space-y-1 text-amber-700 text-sm">
+                      <li>{t('alcohol.pickupOnlyNotice')}</li>
+                      <li>{t('alcohol.idRequired')}</li>
+                      <li>{t('alcohol.salesHours')}</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            )}
 
             <div className="mb-8">
               <label className="block text-sm font-medium text-gray-700 mb-2">

@@ -32,6 +32,7 @@ import CouponsPage from './pages/admin/CouponsPage';
 import LoyaltyMembersPage from './pages/admin/LoyaltyMembersPage';
 import RewardsManagementPage from './pages/admin/RewardsManagementPage';
 import AdminLoginPage from './pages/admin/AdminLoginPage';
+import SiteConfigPage from './pages/admin/SiteConfigPage';
 
 function App() {
   return (
@@ -51,6 +52,7 @@ function App() {
               <Route path="coupons" element={<CouponsPage />} />
               <Route path="loyalty" element={<LoyaltyMembersPage />} />
               <Route path="rewards" element={<RewardsManagementPage />} />
+              <Route path="site-config" element={<SiteConfigPage />} />
             </Routes>
           </AdminAuthProvider>
         } />

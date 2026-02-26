@@ -48,6 +48,11 @@ export default function ProductCard({ product }: ProductCardProps) {
             <span className="text-white font-bold text-lg">{t('productCard.outOfStock')}</span>
           </div>
         )}
+        {product.is_alcohol && (
+          <div className="absolute bottom-3 left-3 bg-amber-700 text-white px-2 py-1 rounded-md text-xs font-bold flex items-center gap-1">
+            21+ {t('productCard.pickupOnly')}
+          </div>
+        )}
       </div>
 
       <div className="p-4">

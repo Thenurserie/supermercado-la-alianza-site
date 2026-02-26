@@ -34,9 +34,9 @@ export default function CategoriesSection() {
             <h2 className="text-4xl font-bold text-gray-900">{t('categories.title')}</h2>
             <p className="mt-4 text-xl text-gray-600">{t('categories.subtitle')}</p>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-            {[...Array(6)].map((_, i) => (
-              <div key={i} className="animate-pulse">
+          <div className="flex flex-wrap justify-center gap-4">
+            {[...Array(5)].map((_, i) => (
+              <div key={i} className="animate-pulse w-[calc(50%-0.5rem)] md:w-[calc(33.333%-0.75rem)] lg:w-[calc(16.666%-1rem)]">
                 <div className="bg-gray-300 rounded-lg aspect-square mb-3"></div>
                 <div className="h-4 bg-gray-300 rounded w-3/4 mx-auto"></div>
               </div>
@@ -55,12 +55,12 @@ export default function CategoriesSection() {
           <p className="mt-4 text-xl text-gray-600">{t('categories.subtitle')}</p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+        <div className="flex flex-wrap justify-center gap-6">
           {categories.map((category) => (
             <Link
               key={category.id}
               to={`/category/${category.slug}`}
-              className="group relative overflow-hidden rounded-xl shadow-md hover:shadow-xl transition transform hover:scale-105"
+              className="group relative overflow-hidden rounded-xl shadow-md hover:shadow-xl transition transform hover:scale-105 w-[calc(50%-0.75rem)] md:w-[calc(33.333%-1rem)] lg:w-[calc(16.666%-1.25rem)]"
             >
               <div className="aspect-square overflow-hidden">
                 <img

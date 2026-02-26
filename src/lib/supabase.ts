@@ -26,6 +26,7 @@ export interface Product {
   stock_quantity: number;
   is_best_seller: boolean;
   is_new_arrival: boolean;
+  is_alcohol: boolean;
   rating: number;
   review_count: number;
   created_at: string;
@@ -42,6 +43,7 @@ const tables: Record<string, any[]> = {
   order_items: [],
   loyalty_transactions: [],
   loyalty_points: [],
+  site_config: [],
 };
 
 function createQueryBuilder(tableName: string) {

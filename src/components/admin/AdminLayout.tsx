@@ -1,6 +1,6 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAdminAuth } from '../../contexts/AdminAuthContext';
-import { Store, Package, FolderTree, Mail, LogOut, Home, LayoutDashboard, ShoppingCart, MapPin, Tag, Award, Gift } from 'lucide-react';
+import { Store, Package, FolderTree, Mail, LogOut, Home, LayoutDashboard, ShoppingCart, MapPin, Tag, Award, Gift, Settings } from 'lucide-react';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -46,6 +46,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { path: '/admin/loyalty', icon: Award, label: t('admin.loyalty') },
     { path: '/admin/rewards', icon: Gift, label: t('admin.rewards') },
     { path: '/admin/subscribers', icon: Mail, label: t('admin.subscribers') },
+    { path: '/admin/site-config', icon: Settings, label: t('admin.siteConfig') },
   ];
 
   return (
