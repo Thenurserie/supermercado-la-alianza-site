@@ -33,7 +33,7 @@ export default function AdminLoginPage() {
         navigate('/admin', { replace: true });
       }
     } catch (err: any) {
-      setError(err.message || 'An error occurred');
+      setError(err.message || t('adminAlerts.anErrorOccurred'));
     } finally {
       setLoading(false);
     }
@@ -66,7 +66,7 @@ export default function AdminLoginPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-600"
-                placeholder="admin"
+                placeholder={t('adminLogin.emailAddress')}
               />
             </div>
           </div>

@@ -272,19 +272,19 @@ export default function SiteConfigPage() {
                 onChange={(e) => setPromo({ ...promo, bg_from: e.target.value })}
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
               >
-                <option value="from-red-700">Red</option>
-                <option value="from-blue-700">Blue</option>
-                <option value="from-green-700">Green</option>
-                <option value="from-purple-700">Purple</option>
-                <option value="from-amber-700">Amber</option>
-                <option value="from-gray-800">Dark Gray</option>
+                <option value="from-red-700">{t('adminSiteConfig2.colorRed')}</option>
+                <option value="from-blue-700">{t('adminSiteConfig2.colorBlue')}</option>
+                <option value="from-green-700">{t('adminSiteConfig2.colorGreen')}</option>
+                <option value="from-purple-700">{t('adminSiteConfig2.colorPurple')}</option>
+                <option value="from-amber-700">{t('adminSiteConfig2.colorAmber')}</option>
+                <option value="from-gray-800">{t('adminSiteConfig2.colorDarkGray')}</option>
               </select>
             </div>
           </div>
 
           {/* Live Preview */}
           <div className="border-t pt-6">
-            <h3 className="text-sm font-medium text-gray-500 mb-3 uppercase tracking-wide">Live Preview</h3>
+            <h3 className="text-sm font-medium text-gray-500 mb-3 uppercase tracking-wide">{t('adminSiteConfig2.livePreview')}</h3>
             <div className={`bg-gradient-to-r ${promo.bg_from} ${promo.bg_to} rounded-lg p-6 text-center`}>
               <h4 className="text-xl font-bold text-white mb-1">{promo.headline}</h4>
               <p className="text-white/80 mb-2">{promo.subtitle}</p>

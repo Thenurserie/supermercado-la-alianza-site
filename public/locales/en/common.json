@@ -1046,6 +1046,47 @@
     "belowHero": "Below Hero",
     "aboveBestSellers": "Above Best Sellers"
   },
+  "adminSiteConfig2": {
+    "colorRed": "Red",
+    "colorBlue": "Blue",
+    "colorGreen": "Green",
+    "colorPurple": "Purple",
+    "colorAmber": "Amber",
+    "colorDarkGray": "Dark Gray",
+    "livePreview": "Live Preview"
+  },
+  "adminAlerts": {
+    "invalidPoints": "Please enter a valid points amount",
+    "provideReason": "Please provide a reason for the adjustment",
+    "cannotReduceBelow": "Cannot reduce points below zero",
+    "pointsAdjusted": "Points adjusted successfully",
+    "failedAdjustPoints": "Failed to adjust points",
+    "fillRequiredFields": "Please fill in all required fields",
+    "failedAddReward": "Failed to add reward",
+    "failedUpdateReward": "Failed to update reward",
+    "failedDeleteReward": "Failed to delete reward",
+    "failedUpdateTier": "Failed to update tier",
+    "anErrorOccurred": "An error occurred",
+    "unknown": "Unknown"
+  },
+  "orderStatuses": {
+    "pending": "Pending",
+    "confirmed": "Confirmed",
+    "preparing": "Preparing",
+    "ready": "Ready",
+    "completed": "Completed",
+    "cancelled": "Cancelled"
+  },
+  "orderTypes": {
+    "delivery": "Delivery",
+    "pickup": "Pickup"
+  },
+  "tierNames": {
+    "bronze": "Bronze",
+    "silver": "Silver",
+    "gold": "Gold",
+    "platinum": "Platinum"
+  },
   "common": {
     "loading": "Loading...",
     "save": "Save",

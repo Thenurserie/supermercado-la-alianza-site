@@ -1046,6 +1046,47 @@
     "belowHero": "Debajo del Hero",
     "aboveBestSellers": "Encima de Mas Vendidos"
   },
+  "adminSiteConfig2": {
+    "colorRed": "Rojo",
+    "colorBlue": "Azul",
+    "colorGreen": "Verde",
+    "colorPurple": "Morado",
+    "colorAmber": "Ambar",
+    "colorDarkGray": "Gris Oscuro",
+    "livePreview": "Vista Previa"
+  },
+  "adminAlerts": {
+    "invalidPoints": "Por favor ingresa una cantidad de puntos valida",
+    "provideReason": "Por favor proporciona una razon para el ajuste",
+    "cannotReduceBelow": "No se pueden reducir los puntos por debajo de cero",
+    "pointsAdjusted": "Puntos ajustados exitosamente",
+    "failedAdjustPoints": "Error al ajustar puntos",
+    "fillRequiredFields": "Por favor completa todos los campos requeridos",
+    "failedAddReward": "Error al agregar recompensa",
+    "failedUpdateReward": "Error al actualizar recompensa",
+    "failedDeleteReward": "Error al eliminar recompensa",
+    "failedUpdateTier": "Error al actualizar nivel",
+    "anErrorOccurred": "Ocurrio un error",
+    "unknown": "Desconocido"
+  },
+  "orderStatuses": {
+    "pending": "Pendiente",
+    "confirmed": "Confirmado",
+    "preparing": "Preparando",
+    "ready": "Listo",
+    "completed": "Completado",
+    "cancelled": "Cancelado"
+  },
+  "orderTypes": {
+    "delivery": "Entrega",
+    "pickup": "Recoger"
+  },
+  "tierNames": {
+    "bronze": "Bronce",
+    "silver": "Plata",
+    "gold": "Oro",
+    "platinum": "Platino"
+  },
   "common": {
     "loading": "Cargando...",
     "save": "Guardar",

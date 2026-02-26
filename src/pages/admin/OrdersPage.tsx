@@ -124,7 +124,7 @@ export default function OrdersPage() {
               <option value="all">{t('adminOrders.allStatus')}</option>
               {statusOptions.map((status) => (
                 <option key={status} value={status}>
-                  {status.charAt(0).toUpperCase() + status.slice(1)}
+                  {t(`orderStatuses.${status}`)}
                 </option>
               ))}
             </select>
@@ -184,15 +184,15 @@ export default function OrdersPage() {
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <span className="capitalize text-gray-700">{order.order_type}</span>
+                      <span className="text-gray-700">{t(`orderTypes.${order.order_type}`)}</span>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <span
-                        className={`inline-block px-2 py-1 rounded-full text-xs font-semibold capitalize ${getStatusColor(
+                        className={`inline-block px-2 py-1 rounded-full text-xs font-semibold ${getStatusColor(
                           order.status
                         )}`}
                       >
-                        {order.status}
+                        {t(`orderStatuses.${order.status}`)}
                       </span>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
@@ -212,7 +212,7 @@ export default function OrdersPage() {
                         >
                           {statusOptions.map((status) => (
                             <option key={status} value={status}>
-                              {status.charAt(0).toUpperCase() + status.slice(1)}
+                              {t(`orderStatuses.${status}`)}
                             </option>
                           ))}
                         </select>

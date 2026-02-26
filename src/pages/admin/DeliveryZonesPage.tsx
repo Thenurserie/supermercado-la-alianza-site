@@ -146,7 +146,7 @@ export default function DeliveryZonesPage() {
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
-                  placeholder="e.g., Downtown"
+                  placeholder={t('adminDeliveryZones.zoneName')}
                 />
               </div>
               <div>
@@ -159,7 +159,7 @@ export default function DeliveryZonesPage() {
                   value={formData.zip_codes}
                   onChange={(e) => setFormData({ ...formData, zip_codes: e.target.value })}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
-                  placeholder="e.g., 10001, 10002, 10003"
+                  placeholder={t('adminDeliveryZones.zipCodes')}
                 />
               </div>
               <div>
@@ -271,14 +271,14 @@ export default function DeliveryZonesPage() {
                   <button
                     onClick={() => editZone(zone)}
                     className="p-2 text-blue-600 hover:bg-blue-50 rounded transition"
-                    title="Edit"
+                    title={t('common.edit')}
                   >
                     <Edit2 className="h-5 w-5" />
                   </button>
                   <button
                     onClick={() => deleteZone(zone.id)}
                     className="p-2 text-red-600 hover:bg-red-50 rounded transition"
-                    title="Delete"
+                    title={t('common.delete')}
                   >
                     <Trash2 className="h-5 w-5" />
                   </button>

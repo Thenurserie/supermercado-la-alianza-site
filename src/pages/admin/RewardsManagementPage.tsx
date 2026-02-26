@@ -74,7 +74,7 @@ export default function RewardsManagementPage() {
 
   const handleAddReward = async () => {
     if (!formData.name || !formData.description || !formData.points_cost) {
-      alert('Please fill in all required fields');
+      alert(t('adminAlerts.fillRequiredFields'));
       return;
     }
 
@@ -95,7 +95,7 @@ export default function RewardsManagementPage() {
 
     if (error) {
       console.error('Error adding reward:', error);
-      alert('Failed to add reward');
+      alert(t('adminAlerts.failedAddReward'));
       return;
     }
 
@@ -121,7 +121,7 @@ export default function RewardsManagementPage() {
 
     if (error) {
       console.error('Error updating reward:', error);
-      alert('Failed to update reward');
+      alert(t('adminAlerts.failedUpdateReward'));
       return;
     }
 
@@ -139,7 +139,7 @@ export default function RewardsManagementPage() {
 
     if (error) {
       console.error('Error deleting reward:', error);
-      alert('Failed to delete reward');
+      alert(t('adminAlerts.failedDeleteReward'));
       return;
     }
 
@@ -154,7 +154,7 @@ export default function RewardsManagementPage() {
 
     if (error) {
       console.error('Error updating tier:', error);
-      alert('Failed to update tier');
+      alert(t('adminAlerts.failedUpdateTier'));
       return;
     }
 
@@ -462,7 +462,7 @@ export default function RewardsManagementPage() {
                   ) : (
                     <>
                       <div className="flex items-center justify-between mb-3">
-                        <h3 className="text-xl font-bold capitalize">{tier.name}</h3>
+                        <h3 className="text-xl font-bold">{t(`tierNames.${tier.name}`)}</h3>
                         <button
                           onClick={() => setEditingTier(tier.id)}
                           className="p-2 text-blue-600 hover:bg-blue-50 rounded"

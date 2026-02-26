@@ -171,7 +171,7 @@ export default function CouponsPage() {
                     setFormData({ ...formData, code: e.target.value.toUpperCase() })
                   }
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent uppercase"
-                  placeholder="e.g., SAVE10"
+                  placeholder={t('adminCoupons.couponCode')}
                 />
               </div>
               <div>
@@ -356,14 +356,14 @@ export default function CouponsPage() {
                   <button
                     onClick={() => editCoupon(coupon)}
                     className="p-2 text-blue-600 hover:bg-blue-50 rounded transition"
-                    title="Edit"
+                    title={t('common.edit')}
                   >
                     <Edit2 className="h-5 w-5" />
                   </button>
                   <button
                     onClick={() => deleteCoupon(coupon.id)}
                     className="p-2 text-red-600 hover:bg-red-50 rounded transition"
-                    title="Delete"
+                    title={t('common.delete')}
                   >
                     <Trash2 className="h-5 w-5" />
                   </button>

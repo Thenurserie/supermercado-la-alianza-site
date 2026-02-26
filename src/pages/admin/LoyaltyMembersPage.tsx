@@ -67,7 +67,7 @@ export default function LoyaltyMembersPage() {
           const { data: userData } = await supabase.auth.admin.getUserById(member.user_id);
           return {
             ...member,
-            user_email: userData?.user?.email || 'Unknown'
+            user_email: userData?.user?.email || t('adminAlerts.unknown')
           };
         })
       );
@@ -109,12 +109,12 @@ export default function LoyaltyMembersPage() {
   const handleAdjustPoints = async (memberId: string) => {
     const adjustment = parseInt(pointsAdjustment);
     if (isNaN(adjustment) || adjustment === 0) {
-      alert('Please enter a valid points amount');
+      alert(t('adminAlerts.invalidPoints'));
       return;
     }
 
     if (!adjustmentReason.trim()) {
-      alert('Please provide a reason for the adjustment');
+      alert(t('adminAlerts.provideReason'));
       return;
     }
 
@@ -123,7 +123,7 @@ export default function LoyaltyMembersPage() {
 
     const newBalance = member.points_balance + adjustment;
     if (newBalance < 0) {
-      alert('Cannot reduce points below zero');
+      alert(t('adminAlerts.cannotReduceBelow'));
       return;
     }
 
@@ -151,14 +151,14 @@ export default function LoyaltyMembersPage() {
 
       if (transactionError) throw transactionError;
 
-      alert('Points adjusted successfully');
+      alert(t('adminAlerts.pointsAdjusted'));
       setAdjustingPoints(null);
       setPointsAdjustment('');
       setAdjustmentReason('');
       loadMembers();
     } catch (error) {
       console.error('Error adjusting points:', error);
-      alert('Failed to adjust points');
+      alert(t('adminAlerts.failedAdjustPoints'));
     }
   };
 
@@ -260,13 +260,13 @@ export default function LoyaltyMembersPage() {
                       </div>
                     </td>
                     <td className="py-3 px-4">
-                      <span className={`px-3 py-1 rounded-full text-sm font-medium capitalize ${
+                      <span className={`px-3 py-1 rounded-full text-sm font-medium ${
                         member.tier === 'platinum' ? 'bg-gray-200 text-gray-800' :
                         member.tier === 'gold' ? 'bg-yellow-100 text-yellow-800' :
                         member.tier === 'silver' ? 'bg-gray-100 text-gray-700' :
                         'bg-orange-100 text-orange-800'
                       }`}>
-                        {member.tier}
+                        {t(`tierNames.${member.tier}`)}
                       </span>
                     </td>
                     <td className="py-3 px-4 text-right font-medium">
