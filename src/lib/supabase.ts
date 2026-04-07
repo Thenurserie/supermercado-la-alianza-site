@@ -138,7 +138,7 @@ const mockSubscription = { unsubscribe: () => {} };
 
 const mockAdminUser = {
   id: 'admin-demo-001',
-  email: 'admin@elmercadolatino.com',
+  email: 'admin@supermercadolaalianza.com',
   role: 'admin',
 };
 

@@ -214,19 +214,19 @@ export default function AccessibilityPage() {
             <div className="space-y-3 text-gray-700">
               <p>
                 <strong>{t('accessibility.emailLabel')}:</strong>{' '}
-                <a href="mailto:info@elmercadolatino.com" className="text-blue-600 hover:underline">
-                  info@elmercadolatino.com
+                <a href="mailto:info@supermercadolaalianza.com" className="text-blue-600 hover:underline">
+                  info@supermercadolaalianza.com
                 </a>
               </p>
               <p>
                 <strong>{t('accessibility.phoneLabel')}:</strong>{' '}
-                <a href="tel:+15016075065" className="text-blue-600 hover:underline">
-                  (501) 607-5065
+                <a href="tel:+15017946214" className="text-blue-600 hover:underline">
+                  (501) 794-6214
                 </a>
               </p>
               <p>
                 <strong>{t('accessibility.addressLabel')}:</strong>{' '}
-                12301 Stagecoach Rd, Little Rock, AR 72210
+                18718 I-30 W, Benton, AR 72019
               </p>
             </div>
             <p className="text-gray-600 mt-4">
@@ -274,7 +274,7 @@ export default function AccessibilityPage() {
               {t('accessibility.contactUs')}
             </a>
             <a
-              href="mailto:info@elmercadolatino.com"
+              href="mailto:info@supermercadolaalianza.com"
               className="inline-block border-2 border-red-600 hover:bg-red-50 text-red-600 px-8 py-3 rounded-lg font-semibold transition"
             >
               {t('accessibility.emailUs')}

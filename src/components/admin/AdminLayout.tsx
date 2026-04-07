@@ -21,7 +21,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     return (
       <div className="min-h-screen bg-gray-100 flex items-center justify-center">
         <div className="text-center">
-          <img src="/image.png" alt="El Mercado Latino Logo" className="h-16 w-16 mx-auto mb-4 animate-pulse object-contain" />
+          <img src="/logo.svg" alt="Supermercado La Alianza Logo" className="h-16 w-16 mx-auto mb-4 animate-pulse object-contain" />
           <p className="text-gray-600">{t('admin.loading')}</p>
         </div>
       </div>
@@ -57,9 +57,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <div className="flex justify-between h-16">
             <div className="flex items-center gap-8">
               <Link to="/admin" className="flex items-center gap-2">
-                <img src="/image.png" alt="El Mercado Latino Logo" className="h-10 w-10 object-contain" />
+                <img src="/logo.svg" alt="Supermercado La Alianza Logo" className="h-10 w-10 object-contain" />
                 <div>
-                  <span className="font-bold text-gray-900">El Mercado Latino</span>
+                  <span className="font-bold text-gray-900">Supermercado La Alianza</span>
                   <p className="text-xs text-gray-500">{t('admin.adminPanel')}</p>
                 </div>
               </Link>

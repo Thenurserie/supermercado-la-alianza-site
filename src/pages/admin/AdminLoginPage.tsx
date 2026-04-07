@@ -44,7 +44,7 @@ export default function AdminLoginPage() {
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8">
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-16 h-16 bg-red-100 rounded-full mb-4">
-            <img src="/image.png" alt="El Mercado Latino Logo" className="h-10 w-10 object-contain" />
+            <img src="/logo.svg" alt="Supermercado La Alianza Logo" className="h-10 w-10 object-contain" />
           </div>
           <h1 className="text-3xl font-bold text-gray-900">
             {isSignUp ? t('adminLogin.createAdminAccount') : t('adminLogin.adminLogin')}

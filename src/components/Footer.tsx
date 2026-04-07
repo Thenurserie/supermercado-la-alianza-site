@@ -11,9 +11,9 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
           <div>
             <Link to="/" className="flex items-center gap-2 mb-4">
-              <img src="/image.png" alt="El Mercado Latino Logo" className="h-10 w-10 object-contain" />
+              <img src="/logo.svg" alt="Supermercado La Alianza Logo" className="h-10 w-10 object-contain" />
               <div>
-                <h3 className="text-white font-bold text-lg">El Mercado Latino</h3>
+                <h3 className="text-white font-bold text-lg">Supermercado La Alianza</h3>
                 <p className="text-xs text-gray-400">{t('header.subtitle')}</p>
               </div>
             </Link>
@@ -62,18 +62,18 @@ export default function Footer() {
             <ul className="space-y-3 text-sm">
               <li className="flex items-start gap-2">
                 <MapPin className="h-5 w-5 text-red-500 flex-shrink-0 mt-0.5" />
-                <span>12301 Stagecoach Rd<br />Little Rock, AR 72210</span>
+                <span>18718 I-30 W<br />Benton, AR 72019</span>
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="h-5 w-5 text-red-500 flex-shrink-0" />
-                <a href="tel:+15016075065" className="hover:text-red-500 transition">
-                  (501) 607-5065
+                <a href="tel:+15017946214" className="hover:text-red-500 transition">
+                  (501) 794-6214
                 </a>
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="h-5 w-5 text-red-500 flex-shrink-0" />
-                <a href="mailto:info@elmercadolatino.com" className="hover:text-red-500 transition">
-                  info@elmercadolatino.com
+                <a href="mailto:info@supermercadolaalianza.com" className="hover:text-red-500 transition">
+                  info@supermercadolaalianza.com
                 </a>
               </li>
             </ul>

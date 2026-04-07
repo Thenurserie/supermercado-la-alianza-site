@@ -1,4 +1,4 @@
-# El Mercado Latino - Admin Panel Guide
+# Supermercado La Alianza - Admin Panel Guide
 
 ## Getting Started
 

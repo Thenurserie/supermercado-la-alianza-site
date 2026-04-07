@@ -57,8 +57,8 @@ export default function ContactPage() {
                 <div>
                   <h3 className="font-semibold text-gray-900 mb-1">{t('contact.visitStore')}</h3>
                   <p className="text-gray-600">
-                    12301 Stagecoach Rd<br />
-                    Little Rock, AR 72210<br />
+                    18718 I-30 W<br />
+                    Benton, AR 72019<br />
                     United States
                   </p>
                 </div>
@@ -70,8 +70,8 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h3 className="font-semibold text-gray-900 mb-1">{t('contact.callUs')}</h3>
-                  <a href="tel:+15016075065" className="text-gray-600 hover:text-red-600">
-                    (501) 607-5065
+                  <a href="tel:+15017946214" className="text-gray-600 hover:text-red-600">
+                    (501) 794-6214
                   </a>
                 </div>
               </div>
@@ -82,8 +82,8 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h3 className="font-semibold text-gray-900 mb-1">{t('contact.emailUs')}</h3>
-                  <a href="mailto:info@elmercadolatino.com" className="text-gray-600 hover:text-red-600">
-                    info@elmercadolatino.com
+                  <a href="mailto:info@supermercadolaalianza.com" className="text-gray-600 hover:text-red-600">
+                    info@supermercadolaalianza.com
                   </a>
                 </div>
               </div>

@@ -217,7 +217,7 @@ export default function ReturnsPage() {
               {t('returns.contactUs')}
             </a>
             <a
-              href="mailto:returns@elmercadolatino.com"
+              href="mailto:returns@supermercadolaalianza.com"
               className="inline-block border-2 border-red-600 hover:bg-red-50 text-red-600 px-8 py-3 rounded-lg font-semibold transition"
             >
               {t('returns.emailReturns')}

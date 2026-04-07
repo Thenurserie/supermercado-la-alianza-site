@@ -317,10 +317,10 @@ export default function PrivacyPolicyPage() {
             {t('privacy.contactDesc')}
           </p>
           <div className="text-gray-600 mb-6 space-y-1">
-            <p><strong>El Mercado Latino</strong></p>
-            <p>12301 Stagecoach Rd, Little Rock, AR 72210</p>
-            <p>{t('privacy.contactPhone')}: (501) 607-5065</p>
-            <p>{t('privacy.contactEmail')}: info@elmercadolatino.com</p>
+            <p><strong>Supermercado La Alianza</strong></p>
+            <p>18718 I-30 W, Benton, AR 72019</p>
+            <p>{t('privacy.contactPhone')}: (501) 794-6214</p>
+            <p>{t('privacy.contactEmail')}: info@supermercadolaalianza.com</p>
           </div>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
@@ -330,7 +330,7 @@ export default function PrivacyPolicyPage() {
               {t('privacy.contactUs')}
             </a>
             <a
-              href="mailto:info@elmercadolatino.com"
+              href="mailto:info@supermercadolaalianza.com"
               className="inline-block border-2 border-red-600 hover:bg-red-50 text-red-600 px-8 py-3 rounded-lg font-semibold transition"
             >
               {t('privacy.emailUs')}

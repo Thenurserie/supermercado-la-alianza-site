@@ -103,7 +103,7 @@ export default function TermsOfServicePage() {
               {t('terms.contactUs')}
             </a>
             <a
-              href="mailto:info@elmercadolatino.com"
+              href="mailto:info@supermercadolaalianza.com"
               className="inline-block border-2 border-red-600 hover:bg-red-50 text-red-600 px-8 py-3 rounded-lg font-semibold transition"
             >
               {t('terms.emailUs')}
